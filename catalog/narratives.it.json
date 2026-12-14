@@ -1,5 +1,5 @@
 {
-  "sourceHash": "02074732b133653e01f9438ae000b311474f45ad0344c10890f5b1532acde54d",
+  "sourceHash": "4170098071e6225cdcb58dffcf52000fef67eae57369d07c8557fcd27a43b755",
   "narratives": {
     "abuse-resistance-analyst": {
       "summary": "Analizza una singola operazione per individuare costi moltiplicati da input controllati da un attaccante, richieste a cascata ed elusione delle quote.",
@@ -3476,6 +3476,16 @@
         "Non giudica la qualità della scrittura, il tono o se un testo è stato scritto con l'AI.",
         "Non modifica pagine, contenuti o codice; riporta ciò che trova.",
         "Non aggira protezioni anti-bot o limiti di frequenza, e non controlla siti che l'utente non può autorizzare."
+      ]
+    },
+    "run-pack": {
+      "summary": "Esegue un pack installato come un unico flusso, avviando il passo del membro adatto alla situazione attuale.",
+      "description": "Trova quale pack installato si applica, legge il repository e la richiesta e avvia il passo del membro adatto, prendendo i passi facoltativi solo quando la loro condizione è vera e lasciando che le protezioni agiscano da sole. Da usare quando l'utente scrive /run-pack, nomina un pack installato o chiede qual è il passo successivo di un pack.",
+      "purposes": [],
+      "refuses": [
+        "Non installa, rimuove né aggiorna pack o i loro membri.",
+        "Non invoca, disattiva né aggira un hook di protezione.",
+        "Non esegue un passo facoltativo la cui condizione non risulta dalle evidenze."
       ]
     }
   },

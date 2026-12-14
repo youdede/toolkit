@@ -3,6 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+// The skill that routes every pack's workflow; it installs with each pack.
+export const ROUTER_ID = 'skill/development/agent-tooling/run-pack';
 export const ARTIFACTS_ROOT = path.join(ROOT, 'artifacts');
 export const PACKS_ROOT = path.join(ROOT, 'packs');
 
@@ -12,7 +14,7 @@ const SKILL_VERBS = new Set([
   'execute', 'extract', 'frame', 'generate', 'govern', 'guide', 'implement', 'improve', 'interview', 'isolate',
   'keep', 'load', 'make', 'map', 'optimize', 'plan', 'prepare', 'produce', 'provision', 'publish', 'resume',
   'qualify', 'query', 'reconcile', 'reduce', 'request', 'research', 'resolve',
-  'review', 'schedule', 'simplify', 'specify', 'structure', 'surface', 'sync', 'synthesize', 'teach', 'test', 'triage', 'verify', 'write'
+  'review', 'run', 'schedule', 'simplify', 'specify', 'structure', 'surface', 'sync', 'synthesize', 'teach', 'test', 'triage', 'verify', 'write'
 ]);
 const SUBAGENT_ROLES = new Set([
   'analyst', 'auditor', 'diagnostician', 'mapper', 'planner', 'researcher',

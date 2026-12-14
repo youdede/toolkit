@@ -11,6 +11,7 @@ Prepare bounded code changes, obtain independent review, and prevent oversized u
 - **Refactor Equivalence Reviewer** (subagent): Compare a bounded before-and-after refactor for unintended observable behavior changes.
 - **Large diff review guard** (hook): Require a smaller staged change when a commit exceeds bounded reviewability thresholds.
 - **Shell command guard** (hook): Block high-confidence destructive shell commands before Claude Code executes them.
+- **Run Pack** (skill): Run an installed pack as one workflow, starting the member step that fits the current situation.
 
 ## What it runs
 

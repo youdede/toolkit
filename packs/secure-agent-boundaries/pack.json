@@ -4,7 +4,7 @@
   "id": "pack/secure-agent-boundaries",
   "slug": "secure-agent-boundaries",
   "name": "Secure agent boundaries",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "summary": "Design agent integrations, review their trust boundary, and block obvious data-exposure paths.",
   "description": "Designs an agent integration with narrow tools and declared authority, then reviews its boundaries for injection, confused-deputy, and exfiltration risk. Five guards block outbound data leaks, sensitive file reads, calls to unpinned MCP tools, MCP calls to undeclared hosts, and unsafe shell commands.",
   "domain": "security",
@@ -72,6 +72,11 @@
       "artifactId": "hook/security/application-security/shell-command-guard",
       "role": "enforcement",
       "required": true
+    },
+    {
+      "artifactId": "skill/development/agent-tooling/run-pack",
+      "role": "procedure",
+      "required": false
     }
   ]
 }

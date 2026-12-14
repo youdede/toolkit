@@ -4,7 +4,7 @@
   "id": "pack/reviewable-change",
   "slug": "reviewable-change",
   "name": "Reviewable change",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "summary": "Prepare bounded code changes, obtain independent review, and prevent oversized unreviewable commits.",
   "description": "Turns a bounded change into a review brief and a pull-request narrative, obtains an independent review, and weighs the feedback against the code before applying it. Guards stop oversized commits and unsafe shell commands.",
   "domain": "development",
@@ -63,6 +63,11 @@
       "artifactId": "hook/security/application-security/shell-command-guard",
       "role": "enforcement",
       "required": true
+    },
+    {
+      "artifactId": "skill/development/agent-tooling/run-pack",
+      "role": "procedure",
+      "required": false
     }
   ]
 }

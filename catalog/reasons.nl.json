@@ -1275,6 +1275,10 @@
     "audit-published-content-defects": {
       "risk": "Deze skill leest openbare pagina's of opgeslagen HTML één voor één, met een pauze en een user agent die zichzelf noemt, stopt wanneer een site blokkeert en schrijft alleen een lokaal rapport.",
       "latency": "Het script haalt pagina's na elkaar op met een vaste pauze, beperkt een run tot 5.000 pagina's en stopt na drie botcontroles op rij."
+    },
+    "run-pack": {
+      "risk": "Leest de installatiestatus en de repositorystatus en start alleen geïnstalleerde leden; elk lid behoudt zijn eigen bevoegdheid en beveiligingen.",
+      "latency": "Leest de lokale installatiestatus en de repositorystatus en geeft daarna één stap aan een lid."
     }
   },
   "links": {
@@ -1407,5 +1411,5 @@
       "mcp-egress-guard": "om de argumenten van de MCP-tools van deze server te toetsen aan het opgegeven uitgaande verkeer"
     }
   },
-  "sourceHash": "0675a375f2c59172f1be632e284eef9606eb2151e72081719cbc9ff35d5fbe63"
+  "sourceHash": "4c87ec5523c5c883dd4480a9a8feba219f4c6d1241005f3c068f0e0ed1407bb0"
 }

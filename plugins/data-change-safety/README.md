@@ -9,6 +9,7 @@ Review schema and migration changes with deterministic safety checks and indepen
 - **Migration Risk Reviewer** (subagent): Review a bounded schema or data migration for compatibility, integrity, lock, and recovery risk.
 - **Migration safety guard** (hook): Require explicit approval for high-confidence destructive database migration actions.
 - **Shell command guard** (hook): Block high-confidence destructive shell commands before Claude Code executes them.
+- **Run Pack** (skill): Run an installed pack as one workflow, starting the member step that fits the current situation.
 
 ## What it runs
 

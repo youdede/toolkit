@@ -1,0 +1,96 @@
+{
+  "$schema": "../../../../../schema/artifact.schema.json",
+  "schemaVersion": 1,
+  "id": "skill/development/agent-tooling/run-pack",
+  "slug": "run-pack",
+  "name": "Run Pack",
+  "version": "1.0.0",
+  "kind": "skill",
+  "summary": "Run an installed pack as one workflow, starting the member step that fits the current situation.",
+  "description": "Find which installed pack applies, read the repository and the request, and start the member step that fits, taking optional steps only when their condition holds and leaving guards to act on their own. Use when the user types /run-pack, names an installed pack, or asks which step of a pack comes next.",
+  "domain": "development",
+  "category": "agent-tooling",
+  "problems": [
+    "workflow-delegation"
+  ],
+  "frameworks": [
+    "agnostic"
+  ],
+  "languages": [
+    "agnostic"
+  ],
+  "lifecycle": [
+    "planning",
+    "implementation",
+    "review",
+    "release"
+  ],
+  "risk": "low",
+  "risk_reason": "It reads install state and repository status and only starts members that are installed; each member keeps its own authority and guards.",
+  "license": "MIT",
+  "authors": [
+    "Youdede"
+  ],
+  "refuses": [
+    "It does not install, remove, or update packs or their members.",
+    "It does not invoke, disable, or work around a guard hook.",
+    "It does not run an optional step whose condition the evidence does not show."
+  ],
+  "execution": {
+    "mode": "prompt",
+    "entrypoints": []
+  },
+  "adapters": {
+    "claude-code": "adapters/claude-code.json",
+    "codex": "adapters/codex.json",
+    "gemini-cli": "adapters/gemini-cli.json",
+    "github-copilot": "adapters/github-copilot.json",
+    "cursor": "adapters/cursor.json",
+    "opencode": "adapters/opencode.json"
+  },
+  "capabilities": [
+    "plan",
+    "operate"
+  ],
+  "relationships": {
+    "composesWith": [
+      "command/development/workflow/assemble-review-brief",
+      "command/development/workflow/audit-release-evidence",
+      "command/development/workflow/draft-evidenced-plan",
+      "command/operations/ci-cd/diagnose-ci-failure",
+      "command/operations/session/record-work-checkpoint",
+      "skill/data/migrations/review-database-migration-plan",
+      "skill/design/accessibility/plan-accessibility-conformance-evidence",
+      "skill/development/agent-tooling/author-mcp-server-contract",
+      "skill/development/code-quality/deliver-incremental-change",
+      "skill/development/testing/test-interface-in-browser",
+      "skill/operations/infrastructure/plan-infrastructure-change",
+      "skill/operations/release/verify-mobile-release-readiness"
+    ],
+    "conflictsWith": [],
+    "supersedes": [],
+    "prerequisites": [],
+    "packIds": [
+      "pack/accessibility-assurance",
+      "pack/browser-verification",
+      "pack/daily-driver",
+      "pack/data-change-safety",
+      "pack/infrastructure-change-readiness",
+      "pack/mcp-baseline",
+      "pack/mobile-release-readiness",
+      "pack/plan-and-verify-loop",
+      "pack/release-readiness",
+      "pack/remote-review-evidence",
+      "pack/reviewable-change",
+      "pack/secure-agent-boundaries",
+      "pack/session-continuity"
+    ]
+  },
+  "operational": {
+    "behavior": "advisory",
+    "failurePolicy": "stop-and-report",
+    "latencyClass": "bounded",
+    "latency_reason": "It reads local install state and repository status, then hands one step to a member.",
+    "dataRetention": "runtime-managed"
+  }
+}

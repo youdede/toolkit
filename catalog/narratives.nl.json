@@ -1,5 +1,5 @@
 {
-  "sourceHash": "02074732b133653e01f9438ae000b311474f45ad0344c10890f5b1532acde54d",
+  "sourceHash": "4170098071e6225cdcb58dffcf52000fef67eae57369d07c8557fcd27a43b755",
   "narratives": {
     "abuse-resistance-analyst": {
       "summary": "Analyseert één handeling op kostenversterking die een aanvaller kan sturen, fan-out en het omzeilen van quota.",
@@ -3476,6 +3476,16 @@
         "Het beoordeelt geen schrijfkwaliteit, toon of de vraag of een tekst met AI is geschreven.",
         "Het wijzigt geen pagina's, inhoud of code; het rapporteert wat het vindt.",
         "Het omzeilt geen botbescherming of snelheidslimieten en controleert geen sites die de gebruiker niet mag laten controleren."
+      ]
+    },
+    "run-pack": {
+      "summary": "Voert een geïnstalleerd pack uit als één workflow en start de stap van het lid die bij de huidige situatie past.",
+      "description": "Zoekt uit welk geïnstalleerd pack van toepassing is, leest de repository en het verzoek en start de stap van het passende lid. Optionele stappen worden alleen genomen als hun voorwaarde klopt, en beveiligingen doen hun werk zelf. Gebruik wanneer de gebruiker /run-pack typt, een geïnstalleerd pack noemt of vraagt wat de volgende stap van een pack is.",
+      "purposes": [],
+      "refuses": [
+        "Installeert, verwijdert of werkt geen packs of hun leden bij.",
+        "Roept geen beveiligingshook aan, schakelt er geen uit en omzeilt er geen.",
+        "Voert geen optionele stap uit waarvan het bewijs de voorwaarde niet aantoont."
       ]
     }
   },

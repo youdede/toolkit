@@ -4,7 +4,7 @@
   "id": "pack/remote-review-evidence",
   "slug": "remote-review-evidence",
   "name": "Remote review evidence",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "summary": "Collect bounded GitHub evidence in read-only mode and turn failing CI evidence into a traceable diagnosis.",
   "description": "Diagnoses a failing CI run from its logs, traces it to the earliest actionable divergence, and asks a specialist for an independent read of the evidence. A read-only GitHub server supplies run evidence when no logs are given.",
   "domain": "operations",
@@ -27,6 +27,7 @@
     {"artifactId": "command/operations/ci-cd/diagnose-ci-failure", "role": "entrypoint", "required": true},
     {"artifactId": "skill/operations/ci-cd/debug-ci-failure", "role": "procedure", "required": true},
     {"artifactId": "subagent/operations/ci-cd/ci-failure-analyst", "role": "specialist", "required": true},
-    {"artifactId": "mcp-server/development/agent-tooling/github-readonly", "role": "integration", "required": true}
+    {"artifactId": "mcp-server/development/agent-tooling/github-readonly", "role": "integration", "required": true},
+    {"artifactId": "skill/development/agent-tooling/run-pack", "role": "procedure", "required": false}
   ]
 }

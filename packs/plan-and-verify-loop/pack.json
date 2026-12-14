@@ -4,7 +4,7 @@
   "id": "pack/plan-and-verify-loop",
   "slug": "plan-and-verify-loop",
   "name": "Plan and verify loop",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "summary": "Validate the order of phase evidence files under .youdede/phases/ and independently verify completion claims.",
   "description": "Drafts a plan whose steps cite the code they touch, executes it in checkpointed batches, and re-runs the declared checks before any completion claim is accepted. A guard enforces the order of phase evidence files, and a reviewer maps changed behavior to the tests that prove it.",
   "domain": "development",
@@ -31,6 +31,7 @@
     {"artifactId": "context/development/testing/testing-baseline", "role": "baseline", "required": true},
     {"artifactId": "hook/development/workflow/phase-gate-guard", "role": "enforcement", "required": true},
     {"artifactId": "skill/operations/agent-orchestration/execute-verifiable-plan", "role": "procedure", "required": true},
-    {"artifactId": "subagent/development/testing/test-gap-reviewer", "role": "verifier", "required": true}
+    {"artifactId": "subagent/development/testing/test-gap-reviewer", "role": "verifier", "required": true},
+    {"artifactId": "skill/development/agent-tooling/run-pack", "role": "procedure", "required": false}
   ]
 }

@@ -10,6 +10,7 @@ Deliver bounded incremental changes, prepare review evidence, and prevent unrevi
 - **Prepare Reviewable Pull Request** (skill): Prepare a focused pull-request narrative whose claims trace to the diff, tests, risks, and review order.
 - **Refactor Equivalence Reviewer** (subagent): Compare a bounded before-and-after refactor for unintended observable behavior changes.
 - **Shell command guard** (hook): Block high-confidence destructive shell commands before Claude Code executes them.
+- **Run Pack** (skill): Run an installed pack as one workflow, starting the member step that fits the current situation.
 
 ## What it runs
 

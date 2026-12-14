@@ -45,6 +45,7 @@
     "scripts/generate-mcp.mjs",
     "scripts/generate-marketplaces.mjs",
     "scripts/generate-pack-evaluations.mjs",
+    "scripts/generate-pack-router.mjs",
     "scripts/generate-catalog-docs.mjs",
     "scripts/runtime",
     "scripts/verify-secrets.mjs",
@@ -100,9 +101,11 @@
     "prepublishOnly": "npm run check && npm run check:readiness",
     "validate": "node scripts/validate.mjs",
     "test": "node scripts/run-tests.mjs",
-    "check": "npm run validate && npm run check:shared-hooks && npm run check:shared-prompts && npm run check:contexts && npm run check:mcp && npm run check:marketplaces && npm run check:evaluations && npm run check:pack-evaluations && npm run check:contracts && npm run check:quality && npm run check:catalog && npm run check:reason-translations && npm run check:narrative-translations && npm run check:integrity && npm run check:catalog-docs && npm run check:capability-docs && npm run check:doc-stats && npm run check:legal && npm run check:changelog && npm run check:secrets && npm run check:package && npm test",
+    "check": "npm run validate && npm run check:shared-hooks && npm run check:shared-prompts && npm run check:pack-router && npm run check:contexts && npm run check:mcp && npm run check:marketplaces && npm run check:evaluations && npm run check:pack-evaluations && npm run check:contracts && npm run check:quality && npm run check:catalog && npm run check:reason-translations && npm run check:narrative-translations && npm run check:integrity && npm run check:catalog-docs && npm run check:capability-docs && npm run check:doc-stats && npm run check:legal && npm run check:changelog && npm run check:secrets && npm run check:package && npm test",
     "docs:stats": "node scripts/generate-doc-stats.mjs",
-    "check:doc-stats": "node scripts/generate-doc-stats.mjs --check"
+    "check:doc-stats": "node scripts/generate-doc-stats.mjs --check",
+    "pack-router": "node scripts/generate-pack-router.mjs",
+    "check:pack-router": "node scripts/generate-pack-router.mjs --check"
   },
   "keywords": [
     "agent-skills",

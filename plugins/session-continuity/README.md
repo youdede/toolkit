@@ -11,6 +11,7 @@ Persist bounded hash-chained checkpoints, restore cited context, and verify cont
 - **Session Restore Guard** (hook): Inject a bounded, integrity-flagged summary of the latest session-ledger checkpoints at session start.
 - **Resume Session Work** (skill): Reconstruct working context from the hash-chained session ledger with hash-cited claims and an explicit unverified section.
 - **Decision Record Reviewer** (subagent): Audit a historical decision record for status, contemporaneous rationale, alternatives, owned obligations, and supersession links.
+- **Run Pack** (skill): Run an installed pack as one workflow, starting the member step that fits the current situation.
 
 ## What it runs
 

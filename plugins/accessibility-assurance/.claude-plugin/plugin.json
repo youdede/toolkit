@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "accessibility-assurance",
   "displayName": "Accessibility assurance",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Plan, enforce, and independently verify accessible interface behavior from source evidence.",
   "author": {
     "name": "Youdede",
@@ -31,9 +31,10 @@
       "skill/design/accessibility/test-screen-reader-journey",
       "skill/design/accessibility/verify-cognitive-access-barriers",
       "subagent/design/accessibility/accessibility-conformance-reviewer",
-      "subagent/design/accessibility/accessibility-journey-tester"
+      "subagent/design/accessibility/accessibility-journey-tester",
+      "skill/development/agent-tooling/run-pack"
     ],
-    "refusalCount": 32,
+    "refusalCount": 35,
     "evidenceBadges": [
       "ledger-linked-evidence",
       "behaviorally-evaluated"

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "counts": {
-    "total": 319,
-    "skills": 170,
+    "total": 320,
+    "skills": 171,
     "hooks": 64,
     "subagents": 62,
     "commands": 10,
@@ -11,18 +11,18 @@
   },
   "relationshipGraph": {
     "counts": {
-      "artifactNodes": 319,
+      "artifactNodes": 320,
       "directedEdges": {
-        "composesWith": 636,
+        "composesWith": 660,
         "conflictsWith": 0,
         "supersedes": 0,
         "prerequisites": 31,
         "suggests": 15,
-        "packIds": 80
+        "packIds": 93
       },
-      "compositionEdges": 318,
+      "compositionEdges": 330,
       "conflictEdges": 0,
-      "crossKindCompositionEdges": 169,
+      "crossKindCompositionEdges": 174,
       "orphanArtifacts": 37
     },
     "orphanCountsByKind": {
@@ -75,7 +75,7 @@
     "linkCounts": {
       "required": 31,
       "suggested": 15,
-      "related": 318,
+      "related": 330,
       "conflicts": 0,
       "supersedes": 0
     }
@@ -144,7 +144,23 @@
     },
     {
       "from": "command/development/workflow/assemble-review-brief",
+      "to": "skill/development/agent-tooling/run-pack",
+      "kind": "related",
+      "targets": [
+        "claude-code"
+      ]
+    },
+    {
+      "from": "command/development/workflow/assemble-review-brief",
       "to": "skill/operations/reviewability/prepare-reviewable-pull-request",
+      "kind": "related",
+      "targets": [
+        "claude-code"
+      ]
+    },
+    {
+      "from": "command/development/workflow/audit-release-evidence",
+      "to": "skill/development/agent-tooling/run-pack",
       "kind": "related",
       "targets": [
         "claude-code"
@@ -193,6 +209,14 @@
     },
     {
       "from": "command/development/workflow/draft-evidenced-plan",
+      "to": "skill/development/agent-tooling/run-pack",
+      "kind": "related",
+      "targets": [
+        "claude-code"
+      ]
+    },
+    {
+      "from": "command/development/workflow/draft-evidenced-plan",
       "to": "skill/operations/agent-orchestration/execute-verifiable-plan",
       "kind": "related",
       "targets": [
@@ -234,6 +258,14 @@
     },
     {
       "from": "command/operations/ci-cd/diagnose-ci-failure",
+      "to": "skill/development/agent-tooling/run-pack",
+      "kind": "related",
+      "targets": [
+        "claude-code"
+      ]
+    },
+    {
+      "from": "command/operations/ci-cd/diagnose-ci-failure",
       "to": "skill/operations/ci-cd/debug-ci-failure",
       "kind": "related",
       "targets": [
@@ -259,6 +291,14 @@
     {
       "from": "command/operations/session/record-work-checkpoint",
       "to": "hook/operations/session/session-restore-guard",
+      "kind": "related",
+      "targets": [
+        "claude-code"
+      ]
+    },
+    {
+      "from": "command/operations/session/record-work-checkpoint",
+      "to": "skill/development/agent-tooling/run-pack",
       "kind": "related",
       "targets": [
         "claude-code"
@@ -1791,6 +1831,19 @@
     },
     {
       "from": "skill/data/migrations/review-database-migration-plan",
+      "to": "skill/development/agent-tooling/run-pack",
+      "kind": "related",
+      "targets": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "gemini-cli",
+        "github-copilot",
+        "opencode"
+      ]
+    },
+    {
+      "from": "skill/data/migrations/review-database-migration-plan",
       "to": "subagent/data/migrations/migration-risk-reviewer",
       "kind": "related",
       "targets": [
@@ -1901,6 +1954,19 @@
     {
       "from": "skill/design/accessibility/plan-accessibility-conformance-evidence",
       "to": "skill/design/interaction/design-form-experience",
+      "kind": "related",
+      "targets": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "gemini-cli",
+        "github-copilot",
+        "opencode"
+      ]
+    },
+    {
+      "from": "skill/design/accessibility/plan-accessibility-conformance-evidence",
+      "to": "skill/development/agent-tooling/run-pack",
       "kind": "related",
       "targets": [
         "claude-code",
@@ -2408,6 +2474,19 @@
     },
     {
       "from": "skill/development/agent-tooling/author-mcp-server-contract",
+      "to": "skill/development/agent-tooling/run-pack",
+      "kind": "related",
+      "targets": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "gemini-cli",
+        "github-copilot",
+        "opencode"
+      ]
+    },
+    {
+      "from": "skill/development/agent-tooling/author-mcp-server-contract",
       "to": "skill/security/threat-modeling/review-agent-tool-boundaries",
       "kind": "related",
       "targets": [
@@ -2438,6 +2517,58 @@
         "claude-code",
         "gemini-cli",
         "github-copilot"
+      ]
+    },
+    {
+      "from": "skill/development/agent-tooling/run-pack",
+      "to": "skill/development/code-quality/deliver-incremental-change",
+      "kind": "related",
+      "targets": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "gemini-cli",
+        "github-copilot",
+        "opencode"
+      ]
+    },
+    {
+      "from": "skill/development/agent-tooling/run-pack",
+      "to": "skill/development/testing/test-interface-in-browser",
+      "kind": "related",
+      "targets": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "gemini-cli",
+        "github-copilot",
+        "opencode"
+      ]
+    },
+    {
+      "from": "skill/development/agent-tooling/run-pack",
+      "to": "skill/operations/infrastructure/plan-infrastructure-change",
+      "kind": "related",
+      "targets": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "gemini-cli",
+        "github-copilot",
+        "opencode"
+      ]
+    },
+    {
+      "from": "skill/development/agent-tooling/run-pack",
+      "to": "skill/operations/release/verify-mobile-release-readiness",
+      "kind": "related",
+      "targets": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "gemini-cli",
+        "github-copilot",
+        "opencode"
       ]
     },
     {
@@ -4279,6 +4410,7 @@
       },
       "relationships": {
         "composesWith": [
+          "skill/development/agent-tooling/run-pack",
           "skill/operations/reviewability/prepare-reviewable-pull-request"
         ],
         "conflictsWith": [],
@@ -4361,6 +4493,7 @@
       },
       "relationships": {
         "composesWith": [
+          "skill/development/agent-tooling/run-pack",
           "skill/operations/release/verify-production-release",
           "skill/writing/release-notes/write-release-notes-from-evidence"
         ],
@@ -4445,6 +4578,7 @@
         "composesWith": [
           "context/development/code-quality/coding-style-baseline",
           "hook/development/workflow/phase-gate-guard",
+          "skill/development/agent-tooling/run-pack",
           "skill/operations/agent-orchestration/execute-verifiable-plan"
         ],
         "conflictsWith": [],
@@ -4608,6 +4742,7 @@
       "relationships": {
         "composesWith": [
           "mcp-server/development/agent-tooling/github-readonly",
+          "skill/development/agent-tooling/run-pack",
           "skill/operations/ci-cd/debug-ci-failure",
           "subagent/operations/ci-cd/ci-failure-analyst"
         ],
@@ -4690,6 +4825,7 @@
         "composesWith": [
           "hook/operations/session/session-checkpoint-guard",
           "hook/operations/session/session-restore-guard",
+          "skill/development/agent-tooling/run-pack",
           "skill/operations/session/resume-session-work"
         ],
         "conflictsWith": [],
@@ -13709,6 +13845,7 @@
         "composesWith": [
           "hook/data/migrations/migration-safety-guard",
           "skill/data/schemas/review-schema-evolution",
+          "skill/development/agent-tooling/run-pack",
           "subagent/data/migrations/migration-risk-reviewer"
         ],
         "conflictsWith": [],
@@ -14127,6 +14264,7 @@
           "skill/design/accessibility/verify-cognitive-access-barriers",
           "skill/design/design-systems/specify-component-contracts",
           "skill/design/interaction/design-form-experience",
+          "skill/development/agent-tooling/run-pack",
           "subagent/design/accessibility/accessibility-conformance-reviewer",
           "subagent/design/accessibility/accessibility-journey-tester"
         ],
@@ -17859,6 +17997,7 @@
         "composesWith": [
           "hook/security/application-security/outbound-data-guard",
           "hook/security/secrets/sensitive-file-access-guard",
+          "skill/development/agent-tooling/run-pack",
           "skill/security/threat-modeling/review-agent-tool-boundaries",
           "subagent/security/application-security/application-security-reviewer",
           "subagent/security/threat-modeling/mcp-trust-boundary-reviewer"
@@ -18208,6 +18347,161 @@
         {
           "target": "opencode",
           "command": "npx @youdede/toolkit add publish-agent-skill --target opencode --scope project"
+        }
+      ]
+    },
+    {
+      "id": "skill/development/agent-tooling/run-pack",
+      "slug": "run-pack",
+      "name": "Run Pack",
+      "version": "1.0.0",
+      "kind": "skill",
+      "summary": "Run an installed pack as one workflow, starting the member step that fits the current situation.",
+      "description": "Find which installed pack applies, read the repository and the request, and start the member step that fits, taking optional steps only when their condition holds and leaving guards to act on their own. Use when the user types /run-pack, names an installed pack, or asks which step of a pack comes next.",
+      "domain": "development",
+      "category": "agent-tooling",
+      "capabilities": [
+        "plan",
+        "operate"
+      ],
+      "problems": [
+        "workflow-delegation"
+      ],
+      "frameworks": [
+        "agnostic"
+      ],
+      "languages": [
+        "agnostic"
+      ],
+      "lifecycle": [
+        "planning",
+        "implementation",
+        "review",
+        "release"
+      ],
+      "risk": "low",
+      "risk_reason": "It reads install state and repository status and only starts members that are installed; each member keeps its own authority and guards.",
+      "license": "MIT",
+      "execution": {
+        "mode": "prompt",
+        "entrypoints": []
+      },
+      "relationships": {
+        "composesWith": [
+          "command/development/workflow/assemble-review-brief",
+          "command/development/workflow/audit-release-evidence",
+          "command/development/workflow/draft-evidenced-plan",
+          "command/operations/ci-cd/diagnose-ci-failure",
+          "command/operations/session/record-work-checkpoint",
+          "skill/data/migrations/review-database-migration-plan",
+          "skill/design/accessibility/plan-accessibility-conformance-evidence",
+          "skill/development/agent-tooling/author-mcp-server-contract",
+          "skill/development/code-quality/deliver-incremental-change",
+          "skill/development/testing/test-interface-in-browser",
+          "skill/operations/infrastructure/plan-infrastructure-change",
+          "skill/operations/release/verify-mobile-release-readiness"
+        ],
+        "conflictsWith": [],
+        "supersedes": [],
+        "prerequisites": [],
+        "suggests": [],
+        "linkReasons": {},
+        "packIds": [
+          "pack/accessibility-assurance",
+          "pack/browser-verification",
+          "pack/daily-driver",
+          "pack/data-change-safety",
+          "pack/infrastructure-change-readiness",
+          "pack/mcp-baseline",
+          "pack/mobile-release-readiness",
+          "pack/plan-and-verify-loop",
+          "pack/release-readiness",
+          "pack/remote-review-evidence",
+          "pack/reviewable-change",
+          "pack/secure-agent-boundaries",
+          "pack/session-continuity"
+        ]
+      },
+      "operational": {
+        "behavior": "advisory",
+        "failurePolicy": "stop-and-report",
+        "latencyClass": "bounded",
+        "latency_reason": "It reads local install state and repository status, then hands one step to a member.",
+        "dataRetention": "runtime-managed"
+      },
+      "refuses": [
+        "It does not install, remove, or update packs or their members.",
+        "It does not invoke, disable, or work around a guard hook.",
+        "It does not run an optional step whose condition the evidence does not show."
+      ],
+      "targets": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "gemini-cli",
+        "github-copilot",
+        "opencode"
+      ],
+      "targetCompatibility": {
+        "claude-code": {
+          "stability": "stable",
+          "limitations": [],
+          "bindings": []
+        },
+        "codex": {
+          "stability": "stable",
+          "limitations": [],
+          "bindings": []
+        },
+        "cursor": {
+          "stability": "stable",
+          "limitations": [],
+          "bindings": []
+        },
+        "gemini-cli": {
+          "stability": "stable",
+          "limitations": [
+            "Google stopped serving Gemini CLI on 2026-06-18 for free use and Google AI Pro and Ultra; it remains available with Gemini Code Assist Standard or Enterprise licenses and paid API keys. Antigravity CLI is not a target of this adapter."
+          ],
+          "bindings": []
+        },
+        "github-copilot": {
+          "stability": "stable",
+          "limitations": [
+            "GitHub documents Agent Skills for Copilot cloud agent, Copilot code review, the Copilot CLI, the GitHub Copilot app, and agent mode in Visual Studio Code and JetBrains IDEs."
+          ],
+          "bindings": []
+        },
+        "opencode": {
+          "stability": "stable",
+          "limitations": [],
+          "bindings": []
+        }
+      },
+      "install": [
+        {
+          "target": "claude-code",
+          "command": "npx @youdede/toolkit add run-pack --target claude-code --scope project"
+        },
+        {
+          "target": "codex",
+          "command": "npx @youdede/toolkit add run-pack --target codex --scope project"
+        },
+        {
+          "target": "cursor",
+          "command": "npx @youdede/toolkit add run-pack --target cursor --scope project"
+        },
+        {
+          "target": "gemini-cli",
+          "command": "npx @youdede/toolkit add run-pack --target gemini-cli --scope project"
+        },
+        {
+          "target": "github-copilot",
+          "command": "npx @youdede/toolkit add run-pack --target github-copilot --scope project"
+        },
+        {
+          "target": "opencode",
+          "command": "npx @youdede/toolkit add run-pack --target opencode --scope project"
         }
       ]
     },
@@ -19802,6 +20096,7 @@
       },
       "relationships": {
         "composesWith": [
+          "skill/development/agent-tooling/run-pack",
           "skill/operations/reviewability/decompose-dependent-work-slices",
           "skill/operations/reviewability/prepare-reviewable-pull-request"
         ],
@@ -21488,6 +21783,7 @@
         "composesWith": [
           "mcp-server/development/testing/playwright-local-isolated",
           "skill/design/frontend/review-frontend-quality",
+          "skill/development/agent-tooling/run-pack",
           "subagent/design/frontend/web-performance-reviewer"
         ],
         "conflictsWith": [],
@@ -29299,6 +29595,7 @@
       },
       "relationships": {
         "composesWith": [
+          "skill/development/agent-tooling/run-pack",
           "subagent/operations/infrastructure/infrastructure-change-reviewer",
           "subagent/operations/resilience/disaster-recovery-readiness-auditor"
         ],
@@ -29944,6 +30241,7 @@
         "composesWith": [
           "hook/operations/repository-state/release-clean-state-guard",
           "hook/operations/versioning/release-version-consistency-guard",
+          "skill/development/agent-tooling/run-pack",
           "skill/operations/release/verify-production-release",
           "subagent/development/testing/mobile-reliability-accessibility-reviewer",
           "subagent/operations/release/release-risk-reviewer"

@@ -3,7 +3,7 @@
 import { statSync } from 'node:fs';
 import path from 'node:path';
 import { createInterface } from 'node:readline/promises';
-import { analyzePackWorkflow, hookBindings, loadArtifacts, loadPacks, loadTaxonomy, packFlow, prerequisiteMembers, readJson, resolvePack, ROOT, validateRepository } from '../scripts/lib/catalog.mjs';
+import { analyzePackWorkflow, hookBindings, loadArtifacts, loadPacks, loadTaxonomy, packFlow, prerequisiteMembers, readJson, resolvePack, ROOT, ROUTER_ID, validateRepository } from '../scripts/lib/catalog.mjs';
 import { doctor, installArtifact, installedDependentsOf, installPack, listInstalled, planArtifactInstall, planArtifactRemoval, planPackInstall, planPackRemoval, removeArtifact, neededByMessage, removePack, resolveArtifact, suggestionsFor } from '../scripts/lib/install.mjs';
 import { confirmRemoval, decidePrerequisites, parseAnswer, skippedNotice, suggestionHint } from '../scripts/lib/prerequisite-consent.mjs';
 import { readIntegrityManifest, verifyArtifactAttestation, verifyIntegrityManifest } from '../scripts/lib/integrity.mjs';
@@ -717,6 +717,10 @@ async function main() {
     if (skipped.length) write(skippedNotice(subject, skipped.map((id) => ({ slug: slugOf(id), reason: reasons.get(id) ?? null })), { asked: interactive() && !options['no-prerequisites'] }));
     for (const item of result.skipped) process.stdout.write(`- skipped ${item.member.artifactId}: ${item.skipped}\n`);
     if (result.entry) process.stdout.write(`Start with: ${result.entry}\n`);
+    // ponytail: only Claude Code documents a slash call for skills; other hosts get a plain request. No pack installs on Codex today.
+    if (result.installed.some((item) => item.artifact.id === ROUTER_ID)) {
+      process.stdout.write(result.target === 'claude-code' ? `Run it as one workflow: /run-pack ${result.pack.slug}\n` : `Run it as one workflow: ask your agent to use run-pack for ${result.pack.slug}\n`);
+    }
     const installedIds = result.installed.flatMap((item) => [item.artifact.id, ...(item.prerequisites ?? []).map((manifest) => manifest.id)]);
     const hint = suggestionHint(suggestionsFor(installedIds, { ...installOptions, exclude: [...members] }));
     if (hint) write(hint);

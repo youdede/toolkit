@@ -8,6 +8,7 @@ Collect bounded GitHub evidence in read-only mode and turn failing CI evidence i
 - **Debug CI Failure** (skill): Trace a failing CI job to the earliest actionable divergence and a minimal discriminating check.
 - **CI Failure Analyst** (subagent): Analyze one bounded CI failure for evidenced cause, discriminating checks, and safe next steps.
 - **GitHub Read-only MCP** (mcp-server): Inspect bounded GitHub repository, issue, pull-request, and Actions evidence through the official server in read-only mode.
+- **Run Pack** (skill): Run an installed pack as one workflow, starting the member step that fits the current situation.
 
 ## What it runs
 

@@ -13,6 +13,7 @@ Plan, enforce, and independently verify accessible interface behavior from sourc
 - **Verify Cognitive Access Barriers** (skill): Verify consistent help, redundant entry, and accessible authentication against an observed process walkthrough.
 - **Accessibility Conformance Reviewer** (subagent): Review interface code, as a change or as it stands, for semantic, labeling, focus, keyboard, and error-message accessibility barriers.
 - **Accessibility Journey Tester** (subagent): Verify a bounded user journey from supplied browser, keyboard, assistive-technology, and static evidence.
+- **Run Pack** (skill): Run an installed pack as one workflow, starting the member step that fits the current situation.
 
 ## What it runs
 

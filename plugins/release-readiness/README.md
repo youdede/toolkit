@@ -12,6 +12,7 @@ Build an evidence-backed release decision and stop publication from unsafe repos
 - **Release version consistency guard** (hook): Require package and lockfile versions to agree before a recognized publication command.
 - **Shell command guard** (hook): Block high-confidence destructive shell commands before Claude Code executes them.
 - **Package publish guard** (hook): Block real ecosystem package publication while allowing local packaging and dry runs.
+- **Run Pack** (skill): Run an installed pack as one workflow, starting the member step that fits the current situation.
 
 ## What it runs
 
