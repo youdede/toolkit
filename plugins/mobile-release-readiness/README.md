@@ -9,6 +9,7 @@ Review mobile release evidence, accessibility, and reliability. Guards stop fast
 - **Release clean state guard** (hook): Require a clean attached Git worktree before a recognized package or release publication command.
 - **Release version consistency guard** (hook): Require package and lockfile versions to agree before a recognized publication command.
 - **Shell command guard** (hook): Block high-confidence destructive shell commands before Claude Code executes them.
+- **Run Pack** (skill): Run an installed pack as one workflow, starting the member step that fits the current situation.
 
 ## What it runs
 

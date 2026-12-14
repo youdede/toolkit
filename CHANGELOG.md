@@ -7,6 +7,7 @@ All notable changes are recorded here. Versions follow Semantic Versioning; rele
 ### Added
 
 - Every pack has a description and a domain, which `pack-info` shows (`packs` also lists the domain), and the catalog carries Italian and Dutch translations of its summary, description, and step conditions, like any artifact. The pack catalog page gives each pack its own section with the order of its steps.
+- Every pack installs `run-pack`, a skill that reads the pack's steps and the current repository and starts the step that fits. In Claude Code call it with `/run-pack <pack>`, on other runtimes ask the agent to use it, or let the agent use it on its own; `add-pack` prints how to call it on the chosen runtime.
 
 ### Fixed
 

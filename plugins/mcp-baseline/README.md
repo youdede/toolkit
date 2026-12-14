@@ -11,6 +11,7 @@ Install a guarded read-only MCP baseline with declared authority and independent
 - **Author MCP Server Contract** (skill): Design an MCP server with narrow tools, safe schemas, authority boundaries, and protocol evidence.
 - **Review Agent Tool Boundaries** (skill): Review agent and MCP tool authority against prompt injection, confused-deputy, exfiltration, and unsafe side effects.
 - **MCP Trust Boundary Reviewer** (subagent): Review a bounded MCP server surface for authority, injection, validation, credential, and data-flow risks.
+- **Run Pack** (skill): Run an installed pack as one workflow, starting the member step that fits the current situation.
 
 ## What it runs
 

@@ -13,6 +13,7 @@ Design agent integrations, review their trust boundary, and block obvious data-e
 - **MCP capability drift guard** (hook): Block toolkit MCP calls whose server or tool name is not pinned, or whose supplied description differs from the pin.
 - **MCP egress guard** (hook): Block toolkit MCP tool calls whose arguments name a host outside the server's declared egress.
 - **Shell command guard** (hook): Block high-confidence destructive shell commands before Claude Code executes them.
+- **Run Pack** (skill): Run an installed pack as one workflow, starting the member step that fits the current situation.
 
 ## What it runs
 

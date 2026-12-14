@@ -11,7 +11,7 @@
       "name": "accessibility-assurance",
       "source": "./plugins/accessibility-assurance",
       "description": "Plan, enforce, and independently verify accessible interface behavior from source evidence.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "author": {
         "name": "Youdede",
         "url": "https://github.com/youdede/toolkit"
@@ -28,11 +28,11 @@
       "tags": [
         "ledger-linked-evidence",
         "behaviorally-evaluated",
-        "refusals-32"
+        "refusals-35"
       ],
       "metadata": {
         "catalogId": "pack/accessibility-assurance",
-        "refusalCount": 32,
+        "refusalCount": 35,
         "evidenceBadges": [
           "ledger-linked-evidence",
           "behaviorally-evaluated"
@@ -43,7 +43,7 @@
       "name": "browser-verification",
       "source": "./plugins/browser-verification",
       "description": "Exercise an unauthenticated local interface in an isolated browser, preserve journey-level evidence, and review the change for web performance risks.",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "author": {
         "name": "Youdede",
         "url": "https://github.com/youdede/toolkit"
@@ -59,11 +59,11 @@
       "tags": [
         "ledger-linked-evidence",
         "behaviorally-evaluated",
-        "refusals-9"
+        "refusals-12"
       ],
       "metadata": {
         "catalogId": "pack/browser-verification",
-        "refusalCount": 9,
+        "refusalCount": 12,
         "evidenceBadges": [
           "ledger-linked-evidence",
           "behaviorally-evaluated"
@@ -74,7 +74,7 @@
       "name": "daily-driver",
       "source": "./plugins/daily-driver",
       "description": "Deliver bounded incremental changes, prepare review evidence, and prevent unreviewable diffs.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "author": {
         "name": "Youdede",
         "url": "https://github.com/youdede/toolkit"
@@ -91,11 +91,11 @@
       "tags": [
         "ledger-linked-evidence",
         "behaviorally-evaluated",
-        "refusals-19"
+        "refusals-22"
       ],
       "metadata": {
         "catalogId": "pack/daily-driver",
-        "refusalCount": 19,
+        "refusalCount": 22,
         "evidenceBadges": [
           "ledger-linked-evidence",
           "behaviorally-evaluated"
@@ -106,7 +106,7 @@
       "name": "data-change-safety",
       "source": "./plugins/data-change-safety",
       "description": "Review schema and migration changes with deterministic safety checks and independent risk analysis.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "author": {
         "name": "Youdede",
         "url": "https://github.com/youdede/toolkit"
@@ -123,11 +123,11 @@
       "tags": [
         "ledger-linked-evidence",
         "behaviorally-evaluated",
-        "refusals-17"
+        "refusals-20"
       ],
       "metadata": {
         "catalogId": "pack/data-change-safety",
-        "refusalCount": 17,
+        "refusalCount": 20,
         "evidenceBadges": [
           "ledger-linked-evidence",
           "behaviorally-evaluated"
@@ -138,7 +138,7 @@
       "name": "infrastructure-change-readiness",
       "source": "./plugins/infrastructure-change-readiness",
       "description": "Plan a staged infrastructure change and independently review lifecycle, blast-radius, and recovery evidence.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "author": {
         "name": "Youdede",
         "url": "https://github.com/youdede/toolkit"
@@ -155,11 +155,11 @@
       "tags": [
         "ledger-linked-evidence",
         "behaviorally-evaluated",
-        "refusals-9"
+        "refusals-12"
       ],
       "metadata": {
         "catalogId": "pack/infrastructure-change-readiness",
-        "refusalCount": 9,
+        "refusalCount": 12,
         "evidenceBadges": [
           "ledger-linked-evidence",
           "behaviorally-evaluated"
@@ -170,7 +170,7 @@
       "name": "mcp-baseline",
       "source": "./plugins/mcp-baseline",
       "description": "Install a guarded read-only MCP baseline with declared authority and independent trust-boundary review.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "author": {
         "name": "Youdede",
         "url": "https://github.com/youdede/toolkit"
@@ -187,11 +187,11 @@
       "tags": [
         "ledger-linked-evidence",
         "behaviorally-evaluated",
-        "refusals-22"
+        "refusals-25"
       ],
       "metadata": {
         "catalogId": "pack/mcp-baseline",
-        "refusalCount": 22,
+        "refusalCount": 25,
         "evidenceBadges": [
           "ledger-linked-evidence",
           "behaviorally-evaluated"
@@ -202,7 +202,7 @@
       "name": "mobile-release-readiness",
       "source": "./plugins/mobile-release-readiness",
       "description": "Review mobile release evidence, accessibility, and reliability. Guards stop fastlane-action, EAS, Xcode, and Gradle uploads from a dirty tree or bad versions; custom lanes pass.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "author": {
         "name": "Youdede",
         "url": "https://github.com/youdede/toolkit"
@@ -219,11 +219,11 @@
       "tags": [
         "ledger-linked-evidence",
         "behaviorally-evaluated",
-        "refusals-18"
+        "refusals-21"
       ],
       "metadata": {
         "catalogId": "pack/mobile-release-readiness",
-        "refusalCount": 18,
+        "refusalCount": 21,
         "evidenceBadges": [
           "ledger-linked-evidence",
           "behaviorally-evaluated"
@@ -234,7 +234,7 @@
       "name": "release-readiness",
       "source": "./plugins/release-readiness",
       "description": "Build an evidence-backed release decision and stop publication from unsafe repository state.",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "author": {
         "name": "Youdede",
         "url": "https://github.com/youdede/toolkit"
@@ -251,11 +251,11 @@
       "tags": [
         "ledger-linked-evidence",
         "behaviorally-evaluated",
-        "refusals-27"
+        "refusals-30"
       ],
       "metadata": {
         "catalogId": "pack/release-readiness",
-        "refusalCount": 27,
+        "refusalCount": 30,
         "evidenceBadges": [
           "ledger-linked-evidence",
           "behaviorally-evaluated"
@@ -266,7 +266,7 @@
       "name": "remote-review-evidence",
       "source": "./plugins/remote-review-evidence",
       "description": "Collect bounded GitHub evidence in read-only mode and turn failing CI evidence into a traceable diagnosis.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "author": {
         "name": "Youdede",
         "url": "https://github.com/youdede/toolkit"
@@ -283,11 +283,11 @@
       "tags": [
         "ledger-linked-evidence",
         "behaviorally-evaluated",
-        "refusals-12"
+        "refusals-15"
       ],
       "metadata": {
         "catalogId": "pack/remote-review-evidence",
-        "refusalCount": 12,
+        "refusalCount": 15,
         "evidenceBadges": [
           "ledger-linked-evidence",
           "behaviorally-evaluated"
@@ -298,7 +298,7 @@
       "name": "reviewable-change",
       "source": "./plugins/reviewable-change",
       "description": "Prepare bounded code changes, obtain independent review, and prevent oversized unreviewable commits.",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "author": {
         "name": "Youdede",
         "url": "https://github.com/youdede/toolkit"
@@ -315,11 +315,11 @@
       "tags": [
         "ledger-linked-evidence",
         "behaviorally-evaluated",
-        "refusals-22"
+        "refusals-25"
       ],
       "metadata": {
         "catalogId": "pack/reviewable-change",
-        "refusalCount": 22,
+        "refusalCount": 25,
         "evidenceBadges": [
           "ledger-linked-evidence",
           "behaviorally-evaluated"
@@ -330,7 +330,7 @@
       "name": "secure-agent-boundaries",
       "source": "./plugins/secure-agent-boundaries",
       "description": "Design agent integrations, review their trust boundary, and block obvious data-exposure paths.",
-      "version": "1.3.1",
+      "version": "1.4.0",
       "author": {
         "name": "Youdede",
         "url": "https://github.com/youdede/toolkit"
@@ -347,11 +347,11 @@
       "tags": [
         "ledger-linked-evidence",
         "behaviorally-evaluated",
-        "refusals-29"
+        "refusals-32"
       ],
       "metadata": {
         "catalogId": "pack/secure-agent-boundaries",
-        "refusalCount": 29,
+        "refusalCount": 32,
         "evidenceBadges": [
           "ledger-linked-evidence",
           "behaviorally-evaluated"
@@ -362,7 +362,7 @@
       "name": "session-continuity",
       "source": "./plugins/session-continuity",
       "description": "Persist bounded hash-chained checkpoints, restore cited context, and verify continuity across sessions.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "author": {
         "name": "Youdede",
         "url": "https://github.com/youdede/toolkit"
@@ -379,11 +379,11 @@
       "tags": [
         "ledger-linked-evidence",
         "behaviorally-evaluated",
-        "refusals-22"
+        "refusals-25"
       ],
       "metadata": {
         "catalogId": "pack/session-continuity",
-        "refusalCount": 22,
+        "refusalCount": 25,
         "evidenceBadges": [
           "ledger-linked-evidence",
           "behaviorally-evaluated"

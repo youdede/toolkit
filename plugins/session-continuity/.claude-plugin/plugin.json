@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "session-continuity",
   "displayName": "Session continuity",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Persist bounded hash-chained checkpoints, restore cited context, and verify continuity across sessions.",
   "author": {
     "name": "Youdede",
@@ -29,9 +29,10 @@
       "hook/operations/session/session-checkpoint-guard",
       "hook/operations/session/session-restore-guard",
       "skill/operations/session/resume-session-work",
-      "subagent/writing/decision-support/decision-record-reviewer"
+      "subagent/writing/decision-support/decision-record-reviewer",
+      "skill/development/agent-tooling/run-pack"
     ],
-    "refusalCount": 22,
+    "refusalCount": 25,
     "evidenceBadges": [
       "ledger-linked-evidence",
       "behaviorally-evaluated"

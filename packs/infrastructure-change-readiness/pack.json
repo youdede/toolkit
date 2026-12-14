@@ -4,7 +4,7 @@
   "id": "pack/infrastructure-change-readiness",
   "slug": "infrastructure-change-readiness",
   "name": "Infrastructure change readiness",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "summary": "Plan a staged infrastructure change and independently review lifecycle, blast-radius, and recovery evidence.",
   "description": "Plans an infrastructure change from current state through staged transition, verification, and recovery. Two independent reviews follow: one of the infrastructure-as-code delta for replacement and blast radius, one of backup, restore, and failover evidence.",
   "domain": "operations",
@@ -41,6 +41,11 @@
       "artifactId": "subagent/operations/resilience/disaster-recovery-readiness-auditor",
       "role": "verifier",
       "required": true
+    },
+    {
+      "artifactId": "skill/development/agent-tooling/run-pack",
+      "role": "procedure",
+      "required": false
     }
   ]
 }

@@ -8,7 +8,7 @@
       "id": "pack/accessibility-assurance",
       "slug": "accessibility-assurance",
       "name": "Accessibility assurance",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "summary": "Plan, enforce, and independently verify accessible interface behavior from source evidence.",
       "description": "Plans the accessibility evidence for a set of journeys, tests them with a real screen reader and an observed process walkthrough, and maps the results to a declared requirement set. Three guards block edits that hide focus states, remove accessibility relationships from markup, or stop password managers and pasting in sign-in fields, and two reviewers give an independent read of code and journeys.",
       "domain": "design",
@@ -118,6 +118,11 @@
           "artifactId": "subagent/design/accessibility/accessibility-journey-tester",
           "role": "specialist",
           "required": true
+        },
+        {
+          "artifactId": "skill/development/agent-tooling/run-pack",
+          "role": "procedure",
+          "required": false
         }
       ],
       "targets": [
@@ -152,7 +157,7 @@
           "subagent"
         ],
         "roleCounts": {
-          "procedure": 1,
+          "procedure": 2,
           "collector": 1,
           "specialist": 2,
           "verifier": 2,
@@ -184,7 +189,7 @@
       "id": "pack/browser-verification",
       "slug": "browser-verification",
       "name": "Browser verification",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "summary": "Exercise an unauthenticated local interface in an isolated browser, preserve journey-level evidence, and review the change for web performance risks.",
       "description": "Runs a bounded journey in an isolated local browser and keeps state, network, console, accessibility, and visual evidence for it. A performance reviewer then reads the change for loading, rendering, and interaction costs.",
       "domain": "development",
@@ -232,6 +237,11 @@
           "artifactId": "mcp-server/development/testing/playwright-local-isolated",
           "role": "integration",
           "required": true
+        },
+        {
+          "artifactId": "skill/development/agent-tooling/run-pack",
+          "role": "procedure",
+          "required": false
         }
       ],
       "targets": [
@@ -266,7 +276,7 @@
           "subagent"
         ],
         "roleCounts": {
-          "procedure": 1,
+          "procedure": 2,
           "collector": 0,
           "specialist": 1,
           "verifier": 0,
@@ -301,7 +311,7 @@
       "id": "pack/daily-driver",
       "slug": "daily-driver",
       "name": "Daily driver",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "summary": "Deliver bounded incremental changes, prepare review evidence, and prevent unreviewable diffs.",
       "description": "Splits a change into independently verifiable slices, checks that refactors keep observable behavior, and turns the result into a review brief and a pull-request narrative. Guards stop oversized diffs and unsafe shell commands while the work happens.",
       "domain": "development",
@@ -381,6 +391,11 @@
           "artifactId": "hook/security/application-security/shell-command-guard",
           "role": "enforcement",
           "required": true
+        },
+        {
+          "artifactId": "skill/development/agent-tooling/run-pack",
+          "role": "procedure",
+          "required": false
         }
       ],
       "targets": [
@@ -416,7 +431,7 @@
           "subagent"
         ],
         "roleCounts": {
-          "procedure": 1,
+          "procedure": 2,
           "collector": 0,
           "specialist": 1,
           "verifier": 1,
@@ -448,7 +463,7 @@
       "id": "pack/data-change-safety",
       "slug": "data-change-safety",
       "name": "Data change safety",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "summary": "Review schema and migration changes with deterministic safety checks and independent risk analysis.",
       "description": "Reviews a migration plan for SQL hazards and an evidenced rollout, checks the schema change against its real readers and writers, and asks a specialist for an independent risk read. Guards require approval for destructive migration actions and stop unsafe shell commands.",
       "domain": "data",
@@ -519,6 +534,11 @@
           "artifactId": "hook/security/application-security/shell-command-guard",
           "role": "enforcement",
           "required": true
+        },
+        {
+          "artifactId": "skill/development/agent-tooling/run-pack",
+          "role": "procedure",
+          "required": false
         }
       ],
       "targets": [
@@ -553,7 +573,7 @@
           "subagent"
         ],
         "roleCounts": {
-          "procedure": 1,
+          "procedure": 2,
           "collector": 0,
           "specialist": 1,
           "verifier": 1,
@@ -585,7 +605,7 @@
       "id": "pack/infrastructure-change-readiness",
       "slug": "infrastructure-change-readiness",
       "name": "Infrastructure change readiness",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "summary": "Plan a staged infrastructure change and independently review lifecycle, blast-radius, and recovery evidence.",
       "description": "Plans an infrastructure change from current state through staged transition, verification, and recovery. Two independent reviews follow: one of the infrastructure-as-code delta for replacement and blast radius, one of backup, restore, and failover evidence.",
       "domain": "operations",
@@ -644,6 +664,11 @@
           "artifactId": "subagent/operations/resilience/disaster-recovery-readiness-auditor",
           "role": "verifier",
           "required": true
+        },
+        {
+          "artifactId": "skill/development/agent-tooling/run-pack",
+          "role": "procedure",
+          "required": false
         }
       ],
       "targets": [
@@ -715,7 +740,7 @@
           "subagent"
         ],
         "roleCounts": {
-          "procedure": 1,
+          "procedure": 2,
           "collector": 0,
           "specialist": 1,
           "verifier": 1,
@@ -757,7 +782,7 @@
       "id": "pack/mcp-baseline",
       "slug": "mcp-baseline",
       "name": "MCP baseline",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "summary": "Install a guarded read-only MCP baseline with declared authority and independent trust-boundary review.",
       "description": "Installs three read-only MCP servers for files, git history, and allowlisted web fetches, with a guard that blocks calls to MCP tools that are not pinned or whose description changed. A procedure designs new servers with narrow authority, and two reviews check tool boundaries and the server surface.",
       "domain": "development",
@@ -839,6 +864,11 @@
           "artifactId": "subagent/security/threat-modeling/mcp-trust-boundary-reviewer",
           "role": "specialist",
           "required": true
+        },
+        {
+          "artifactId": "skill/development/agent-tooling/run-pack",
+          "role": "procedure",
+          "required": false
         }
       ],
       "targets": [
@@ -874,7 +904,7 @@
           "subagent"
         ],
         "roleCounts": {
-          "procedure": 1,
+          "procedure": 2,
           "collector": 0,
           "specialist": 1,
           "verifier": 1,
@@ -916,7 +946,7 @@
       "id": "pack/mobile-release-readiness",
       "slug": "mobile-release-readiness",
       "name": "Mobile release readiness",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "summary": "Review mobile release evidence, accessibility, and reliability. Guards stop fastlane-action, EAS, Xcode, and Gradle uploads from a dirty tree or bad versions; custom lanes pass.",
       "description": "Verifies a mobile release candidate across identity, signing evidence, journeys, compatibility, rollout, and recovery, then asks for an independent reliability and accessibility read. Guards stop store uploads from a dirty tree or with inconsistent versions.",
       "domain": "operations",
@@ -982,6 +1012,11 @@
           "artifactId": "hook/security/application-security/shell-command-guard",
           "role": "enforcement",
           "required": true
+        },
+        {
+          "artifactId": "skill/development/agent-tooling/run-pack",
+          "role": "procedure",
+          "required": false
         }
       ],
       "targets": [
@@ -1026,7 +1061,7 @@
           "subagent"
         ],
         "roleCounts": {
-          "procedure": 1,
+          "procedure": 2,
           "collector": 0,
           "specialist": 1,
           "verifier": 0,
@@ -1067,7 +1102,7 @@
       "id": "pack/plan-and-verify-loop",
       "slug": "plan-and-verify-loop",
       "name": "Plan and verify loop",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "summary": "Validate the order of phase evidence files under .youdede/phases/ and independently verify completion claims.",
       "description": "Drafts a plan whose steps cite the code they touch, executes it in checkpointed batches, and re-runs the declared checks before any completion claim is accepted. A guard enforces the order of phase evidence files, and a reviewer maps changed behavior to the tests that prove it.",
       "domain": "development",
@@ -1153,6 +1188,11 @@
           "artifactId": "subagent/development/testing/test-gap-reviewer",
           "role": "verifier",
           "required": true
+        },
+        {
+          "artifactId": "skill/development/agent-tooling/run-pack",
+          "role": "procedure",
+          "required": false
         }
       ],
       "targets": [
@@ -1189,7 +1229,7 @@
           "subagent"
         ],
         "roleCounts": {
-          "procedure": 1,
+          "procedure": 2,
           "collector": 0,
           "specialist": 0,
           "verifier": 1,
@@ -1221,7 +1261,7 @@
       "id": "pack/release-readiness",
       "slug": "release-readiness",
       "name": "Release readiness",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "summary": "Build an evidence-backed release decision and stop publication from unsafe repository state.",
       "description": "Audits the release evidence chain for the current version, asks for independent reads of the evidence and the rollout risk, and releases an exact revision through CI. Guards block real package publication during the session and require a clean tree and matching package and lockfile versions before any recognized publish command.",
       "domain": "operations",
@@ -1314,6 +1354,11 @@
           "artifactId": "hook/operations/package-publication/package-publish-guard",
           "role": "enforcement",
           "required": true
+        },
+        {
+          "artifactId": "skill/development/agent-tooling/run-pack",
+          "role": "procedure",
+          "required": false
         }
       ],
       "targets": [
@@ -1349,7 +1394,7 @@
           "subagent"
         ],
         "roleCounts": {
-          "procedure": 1,
+          "procedure": 2,
           "collector": 0,
           "specialist": 1,
           "verifier": 1,
@@ -1381,7 +1426,7 @@
       "id": "pack/remote-review-evidence",
       "slug": "remote-review-evidence",
       "name": "Remote review evidence",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "summary": "Collect bounded GitHub evidence in read-only mode and turn failing CI evidence into a traceable diagnosis.",
       "description": "Diagnoses a failing CI run from its logs, traces it to the earliest actionable divergence, and asks a specialist for an independent read of the evidence. A read-only GitHub server supplies run evidence when no logs are given.",
       "domain": "operations",
@@ -1446,6 +1491,11 @@
           "artifactId": "mcp-server/development/agent-tooling/github-readonly",
           "role": "integration",
           "required": true
+        },
+        {
+          "artifactId": "skill/development/agent-tooling/run-pack",
+          "role": "procedure",
+          "required": false
         }
       ],
       "targets": [
@@ -1481,7 +1531,7 @@
           "subagent"
         ],
         "roleCounts": {
-          "procedure": 1,
+          "procedure": 2,
           "collector": 0,
           "specialist": 1,
           "verifier": 0,
@@ -1516,7 +1566,7 @@
       "id": "pack/reviewable-change",
       "slug": "reviewable-change",
       "name": "Reviewable change",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "summary": "Prepare bounded code changes, obtain independent review, and prevent oversized unreviewable commits.",
       "description": "Turns a bounded change into a review brief and a pull-request narrative, obtains an independent review, and weighs the feedback against the code before applying it. Guards stop oversized commits and unsafe shell commands.",
       "domain": "development",
@@ -1607,6 +1657,11 @@
           "artifactId": "hook/security/application-security/shell-command-guard",
           "role": "enforcement",
           "required": true
+        },
+        {
+          "artifactId": "skill/development/agent-tooling/run-pack",
+          "role": "procedure",
+          "required": false
         }
       ],
       "targets": [
@@ -1642,7 +1697,7 @@
           "subagent"
         ],
         "roleCounts": {
-          "procedure": 2,
+          "procedure": 3,
           "collector": 0,
           "specialist": 1,
           "verifier": 1,
@@ -1674,7 +1729,7 @@
       "id": "pack/secure-agent-boundaries",
       "slug": "secure-agent-boundaries",
       "name": "Secure agent boundaries",
-      "version": "1.3.1",
+      "version": "1.4.0",
       "summary": "Design agent integrations, review their trust boundary, and block obvious data-exposure paths.",
       "description": "Designs an agent integration with narrow tools and declared authority, then reviews its boundaries for injection, confused-deputy, and exfiltration risk. Five guards block outbound data leaks, sensitive file reads, calls to unpinned MCP tools, MCP calls to undeclared hosts, and unsafe shell commands.",
       "domain": "security",
@@ -1773,6 +1828,11 @@
           "artifactId": "hook/security/application-security/shell-command-guard",
           "role": "enforcement",
           "required": true
+        },
+        {
+          "artifactId": "skill/development/agent-tooling/run-pack",
+          "role": "procedure",
+          "required": false
         }
       ],
       "targets": [
@@ -1807,7 +1867,7 @@
           "subagent"
         ],
         "roleCounts": {
-          "procedure": 1,
+          "procedure": 2,
           "collector": 0,
           "specialist": 2,
           "verifier": 1,
@@ -1847,7 +1907,7 @@
       "id": "pack/session-continuity",
       "slug": "session-continuity",
       "name": "Session continuity",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "summary": "Persist bounded hash-chained checkpoints, restore cited context, and verify continuity across sessions.",
       "description": "Records hash-chained work checkpoints, verifies the ledger before it is trusted, and rebuilds working context in a new session with every claim cited. Hooks warn before compaction would lose context, append a receipt at session end, and restore the latest checkpoints at session start, and a reviewer audits past decision records before they are relied on.",
       "domain": "operations",
@@ -1935,6 +1995,11 @@
           "artifactId": "subagent/writing/decision-support/decision-record-reviewer",
           "role": "specialist",
           "required": true
+        },
+        {
+          "artifactId": "skill/development/agent-tooling/run-pack",
+          "role": "procedure",
+          "required": false
         }
       ],
       "targets": [
@@ -1970,7 +2035,7 @@
           "subagent"
         ],
         "roleCounts": {
-          "procedure": 1,
+          "procedure": 2,
           "collector": 0,
           "specialist": 1,
           "verifier": 0,

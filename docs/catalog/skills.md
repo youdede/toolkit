@@ -4,7 +4,7 @@
 
 A procedure an agent loads when a task matches. Each states the evidence it needs, the scope it will not widen into, and what it refuses to do.
 
-170 of them. Install one with `npx @youdede/toolkit add <slug> --target <runtime> --scope project`, or read what it refuses first with `npx @youdede/toolkit info <slug>`.
+171 of them. Install one with `npx @youdede/toolkit add <slug> --target <runtime> --scope project`, or read what it refuses first with `npx @youdede/toolkit info <slug>`.
 
 
 ## data
@@ -59,6 +59,7 @@ A procedure an agent loads when a task matches. Each states the evidence it need
 | `author-mcp-server-contract` | Design an MCP server with narrow tools, safe schemas, authority boundaries, and protocol evidence. | medium | all six |
 | `evaluate-agent-guidance-value` | Measure whether always-loaded agent guidance changes outcomes before pruning or promoting it. | medium | all six |
 | `publish-agent-skill` | Publish a validated agent skill with provenance, versioning, and release evidence. | high | all six |
+| `run-pack` | Run an installed pack as one workflow, starting the member step that fits the current situation. | low | all six |
 | `sync-skills-across-agents` | Synchronize a skill across configured agent roots without assuming personal paths. | medium | all six |
 | `write-folder-agent-guidance` | Write scoped agent guidance files that inherit cleanly and avoid contradiction. | medium | all six |
 | `write-project-agent-guidance` | Write lean root agent guidance from verified project commands, boundaries, and canonical context. | medium | all six |

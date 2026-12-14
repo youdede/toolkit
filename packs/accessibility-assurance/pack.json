@@ -4,7 +4,7 @@
   "id": "pack/accessibility-assurance",
   "slug": "accessibility-assurance",
   "name": "Accessibility assurance",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "summary": "Plan, enforce, and independently verify accessible interface behavior from source evidence.",
   "description": "Plans the accessibility evidence for a set of journeys, tests them with a real screen reader and an observed process walkthrough, and maps the results to a declared requirement set. Three guards block edits that hide focus states, remove accessibility relationships from markup, or stop password managers and pasting in sign-in fields, and two reviewers give an independent read of code and journeys.",
   "domain": "design",
@@ -74,6 +74,11 @@
       "artifactId": "subagent/design/accessibility/accessibility-journey-tester",
       "role": "specialist",
       "required": true
+    },
+    {
+      "artifactId": "skill/development/agent-tooling/run-pack",
+      "role": "procedure",
+      "required": false
     }
   ]
 }

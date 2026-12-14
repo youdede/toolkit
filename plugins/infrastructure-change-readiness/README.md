@@ -7,6 +7,7 @@ Plan a staged infrastructure change and independently review lifecycle, blast-ra
 - **Plan Infrastructure Change** (skill): Plan an infrastructure change from current state through staged transition, verification, and recovery.
 - **Infrastructure Change Reviewer** (subagent): Review a bounded infrastructure-as-code delta for replacement, deletion, dependency, and blast-radius risk.
 - **Disaster Recovery Readiness Auditor** (subagent): Audit recovery objectives against backup, restore, failover, dependency, and exercise evidence.
+- **Run Pack** (skill): Run an installed pack as one workflow, starting the member step that fits the current situation.
 
 ## What it runs
 

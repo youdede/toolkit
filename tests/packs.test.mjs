@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, 
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { analyzePackWorkflow, invalidateArtifacts, loadArtifacts, loadPacks, publicPackCatalog, validatePack, validateRepository, ROOT } from '../scripts/lib/catalog.mjs';
+import { analyzePackWorkflow, invalidateArtifacts, loadArtifacts, loadPacks, publicPackCatalog, validatePack, validateRepository, ROOT, ROUTER_ID } from '../scripts/lib/catalog.mjs';
 import { doctor, installArtifact, installPack, planPackInstall, removeArtifact, removePack } from '../scripts/lib/install.mjs';
 
 function writeJson(file, value) {
@@ -125,7 +125,7 @@ test('published packs meet conservative workflow promotion criteria', () => {
 
   const infrastructure = catalog.packs.find(({ id }) => id === 'pack/infrastructure-change-readiness');
   assert.deepEqual(infrastructure.targets, ['claude-code', 'gemini-cli', 'github-copilot', 'opencode']);
-  assert.equal(infrastructure.promotion.roleCounts.procedure, 1);
+  assert.equal(infrastructure.promotion.roleCounts.procedure, 2); // its own plan skill and run-pack
   assert.equal(infrastructure.promotion.roleCounts.specialist, 1);
   assert.equal(infrastructure.promotion.roleCounts.verifier, 1);
 });
@@ -583,4 +583,23 @@ test('a pack domain must be a string naming a taxonomy domain', (context) => {
   const fixture = createWorkflowFixture(context);
   fixture.manifest.domain = ['development'];
   assert.ok(fixture.check().some((error) => /unknown domain/.test(error)));
+});
+
+test('every pack installs the run-pack router, which keeps it while another pack still owns it', () => {
+  for (const { manifest } of loadPacks()) {
+    assert.ok(manifest.members.some((member) => member.artifactId === ROUTER_ID), `${manifest.id} lacks ${ROUTER_ID}`);
+  }
+  const directory = mkdtempSync(path.join(os.tmpdir(), 'youdede-pack-router-'));
+  try {
+    installPack('release-readiness', { cwd: directory });
+    installPack('daily-driver', { cwd: directory });
+    const router = path.join(directory, '.claude', 'skills', 'run-pack');
+    assert.ok(existsSync(path.join(router, 'references', 'packs.md')));
+    removePack('release-readiness', { cwd: directory });
+    assert.ok(existsSync(path.join(router, 'SKILL.md')), 'removing one pack kept the router for the other');
+    removePack('daily-driver', { cwd: directory });
+    assert.ok(!existsSync(router), 'removing the last pack removed the router');
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });

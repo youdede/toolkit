@@ -4,7 +4,7 @@
   "id": "pack/session-continuity",
   "slug": "session-continuity",
   "name": "Session continuity",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "summary": "Persist bounded hash-chained checkpoints, restore cited context, and verify continuity across sessions.",
   "description": "Records hash-chained work checkpoints, verifies the ledger before it is trusted, and rebuilds working context in a new session with every claim cited. Hooks warn before compaction would lose context, append a receipt at session end, and restore the latest checkpoints at session start, and a reviewer audits past decision records before they are relied on.",
   "domain": "operations",
@@ -31,6 +31,7 @@
     {"artifactId": "hook/operations/session/session-checkpoint-guard", "role": "observer", "required": true},
     {"artifactId": "hook/operations/session/session-restore-guard", "role": "observer", "required": true},
     {"artifactId": "skill/operations/session/resume-session-work", "role": "procedure", "required": true},
-    {"artifactId": "subagent/writing/decision-support/decision-record-reviewer", "role": "specialist", "required": true}
+    {"artifactId": "subagent/writing/decision-support/decision-record-reviewer", "role": "specialist", "required": true},
+    {"artifactId": "skill/development/agent-tooling/run-pack", "role": "procedure", "required": false}
   ]
 }

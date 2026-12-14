@@ -1275,6 +1275,10 @@
     "audit-published-content-defects": {
       "risk": "La skill legge pagine pubbliche o HTML salvato una alla volta, con una pausa e uno user agent che la identifica, si ferma quando un sito la blocca e scrive solo un report locale.",
       "latency": "Lo script scarica le pagine in sequenza con una pausa fissa, limita una esecuzione a 5.000 pagine e si ferma dopo tre controlli anti-bot consecutivi."
+    },
+    "run-pack": {
+      "risk": "Legge lo stato di installazione e lo stato del repository e avvia solo membri installati; ogni membro mantiene la propria autorità e le proprie protezioni.",
+      "latency": "Legge lo stato di installazione locale e lo stato del repository, poi affida un passo a un membro."
     }
   },
   "links": {
@@ -1407,5 +1411,5 @@
       "mcp-egress-guard": "per confrontare gli argomenti degli strumenti MCP di questo server con la sua uscita dichiarata"
     }
   },
-  "sourceHash": "0675a375f2c59172f1be632e284eef9606eb2151e72081719cbc9ff35d5fbe63"
+  "sourceHash": "4c87ec5523c5c883dd4480a9a8feba219f4c6d1241005f3c068f0e0ed1407bb0"
 }

@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "daily-driver",
   "displayName": "Daily driver",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Deliver bounded incremental changes, prepare review evidence, and prevent unreviewable diffs.",
   "author": {
     "name": "Youdede",
@@ -28,9 +28,10 @@
       "skill/development/code-quality/deliver-incremental-change",
       "skill/operations/reviewability/prepare-reviewable-pull-request",
       "subagent/development/code-quality/refactor-equivalence-reviewer",
-      "hook/security/application-security/shell-command-guard"
+      "hook/security/application-security/shell-command-guard",
+      "skill/development/agent-tooling/run-pack"
     ],
-    "refusalCount": 19,
+    "refusalCount": 22,
     "evidenceBadges": [
       "ledger-linked-evidence",
       "behaviorally-evaluated"

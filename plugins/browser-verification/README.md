@@ -7,6 +7,7 @@ Exercise an unauthenticated local interface in an isolated browser, preserve jou
 - **Test Interface In Browser** (skill): Exercise a bounded browser journey with state, network, console, accessibility, and visual evidence.
 - **Web Performance Reviewer** (subagent): Review web code, as a change or as it stands, for loading, rendering, hydration, network, asset, and interaction costs.
 - **Playwright Local Isolated MCP** (mcp-server): Verify local browser interfaces through an exact Playwright MCP release with isolated state and loopback-only origins.
+- **Run Pack** (skill): Run an installed pack as one workflow, starting the member step that fits the current situation.
 
 ## What it runs
 
