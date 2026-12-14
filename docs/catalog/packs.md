@@ -6,21 +6,209 @@ A pack composes artifacts of different kinds into one outcome, so a single comma
 
 13 of them. Install one with `npx @youdede/toolkit add-pack <slug> --target <runtime> --scope project`.
 
-| Slug | Version | What it composes | Artifacts | Evidence |
-| --- | --- | --- | ---: | --- |
-| `accessibility-assurance` | 1.0.1 | Plan, enforce, and independently verify accessible interface behavior from source evidence. | 9 | Versioned, ledger-linked |
-| `browser-verification` | 1.0.2 | Exercise an unauthenticated local interface in an isolated browser, preserve journey-level evidence, and review the change for web performance risks. | 3 | Versioned, ledger-linked |
-| `daily-driver` | 1.1.1 | Deliver bounded incremental changes, prepare review evidence, and prevent unreviewable diffs. | 6 | Versioned, ledger-linked |
-| `data-change-safety` | 1.1.1 | Review schema and migration changes with deterministic safety checks and independent risk analysis. | 5 | Versioned, ledger-linked |
-| `infrastructure-change-readiness` | 1.0.1 | Plan a staged infrastructure change and independently review lifecycle, blast-radius, and recovery evidence. | 3 | Versioned, ledger-linked |
-| `mcp-baseline` | 1.0.1 | Install a guarded read-only MCP baseline with declared authority and independent trust-boundary review. | 7 | Versioned, ledger-linked |
-| `mobile-release-readiness` | 1.1.1 | Review mobile release evidence, accessibility, and reliability. Guards stop fastlane-action, EAS, Xcode, and Gradle uploads from a dirty tree or bad versions; custom lanes pass. | 5 | Versioned, ledger-linked |
-| `plan-and-verify-loop` | 1.1.2 | Validate the order of phase evidence files under .youdede/phases/ and independently verify completion claims. | 7 | Versioned, ledger-linked |
-| `release-readiness` | 1.2.1 | Build an evidence-backed release decision and stop publication from unsafe repository state. | 8 | Versioned, ledger-linked |
-| `remote-review-evidence` | 1.0.1 | Collect bounded GitHub evidence in read-only mode and turn failing CI evidence into a traceable diagnosis. | 4 | Versioned, ledger-linked |
-| `reviewable-change` | 1.2.1 | Prepare bounded code changes, obtain independent review, and prevent oversized unreviewable commits. | 7 | Versioned, ledger-linked |
-| `secure-agent-boundaries` | 1.3.1 | Design agent integrations, review their trust boundary, and block obvious data-exposure paths. | 9 | Versioned, ledger-linked |
-| `session-continuity` | 1.1.1 | Persist bounded hash-chained checkpoints, restore cited context, and verify continuity across sessions. | 7 | Versioned, ledger-linked |
+| Slug | Domain | Version | What it composes | Artifacts | Evidence |
+| --- | --- | --- | --- | ---: | --- |
+| [`accessibility-assurance`](#accessibility-assurance) | design | 1.0.1 | Plan, enforce, and independently verify accessible interface behavior from source evidence. | 9 | Versioned, ledger-linked |
+| [`browser-verification`](#browser-verification) | development | 1.0.2 | Exercise an unauthenticated local interface in an isolated browser, preserve journey-level evidence, and review the change for web performance risks. | 3 | Versioned, ledger-linked |
+| [`daily-driver`](#daily-driver) | development | 1.1.1 | Deliver bounded incremental changes, prepare review evidence, and prevent unreviewable diffs. | 6 | Versioned, ledger-linked |
+| [`data-change-safety`](#data-change-safety) | data | 1.1.1 | Review schema and migration changes with deterministic safety checks and independent risk analysis. | 5 | Versioned, ledger-linked |
+| [`infrastructure-change-readiness`](#infrastructure-change-readiness) | operations | 1.0.1 | Plan a staged infrastructure change and independently review lifecycle, blast-radius, and recovery evidence. | 3 | Versioned, ledger-linked |
+| [`mcp-baseline`](#mcp-baseline) | development | 1.0.1 | Install a guarded read-only MCP baseline with declared authority and independent trust-boundary review. | 7 | Versioned, ledger-linked |
+| [`mobile-release-readiness`](#mobile-release-readiness) | operations | 1.1.1 | Review mobile release evidence, accessibility, and reliability. Guards stop fastlane-action, EAS, Xcode, and Gradle uploads from a dirty tree or bad versions; custom lanes pass. | 5 | Versioned, ledger-linked |
+| [`plan-and-verify-loop`](#plan-and-verify-loop) | development | 1.1.2 | Validate the order of phase evidence files under .youdede/phases/ and independently verify completion claims. | 7 | Versioned, ledger-linked |
+| [`release-readiness`](#release-readiness) | operations | 1.2.1 | Build an evidence-backed release decision and stop publication from unsafe repository state. | 8 | Versioned, ledger-linked |
+| [`remote-review-evidence`](#remote-review-evidence) | operations | 1.0.1 | Collect bounded GitHub evidence in read-only mode and turn failing CI evidence into a traceable diagnosis. | 4 | Versioned, ledger-linked |
+| [`reviewable-change`](#reviewable-change) | development | 1.2.1 | Prepare bounded code changes, obtain independent review, and prevent oversized unreviewable commits. | 7 | Versioned, ledger-linked |
+| [`secure-agent-boundaries`](#secure-agent-boundaries) | security | 1.3.1 | Design agent integrations, review their trust boundary, and block obvious data-exposure paths. | 9 | Versioned, ledger-linked |
+| [`session-continuity`](#session-continuity) | operations | 1.1.1 | Persist bounded hash-chained checkpoints, restore cited context, and verify continuity across sessions. | 7 | Versioned, ledger-linked |
+
+## accessibility-assurance
+
+**Accessibility assurance** (design). Plans the accessibility evidence for a set of journeys, tests them with a real screen reader and an observed process walkthrough, and maps the results to a declared requirement set. Three guards block edits that hide focus states, remove accessibility relationships from markup, or stop password managers and pasting in sign-in fields, and two reviewers give an independent read of code and journeys.
+
+In order, starting from `plan-accessibility-conformance-evidence`:
+
+1. plan: `plan-accessibility-conformance-evidence`
+2. test: `test-screen-reader-journey`, when a journey needs a pass with a real screen reader
+3. verify: `verify-cognitive-access-barriers`, when a process asks the user to remember, re-enter, or authenticate
+4. code-review: `accessibility-conformance-reviewer`, when interface code needs an independent accessibility read
+5. journey-review: `accessibility-journey-tester`, when collected journey evidence needs an independent verdict
+6. conformance: `prepare-eaa-conformance-evidence`, when an owner needs the results mapped to a declared requirement set
+
+Also installed, outside the order: `authentication-accessibility-guard`, `focus-style-regression-guard`, `accessibility-attribute-regression-guard`.
+
+Install: `npx @youdede/toolkit add-pack accessibility-assurance --target <runtime> --scope project`
+
+## browser-verification
+
+**Browser verification** (development). Runs a bounded journey in an isolated local browser and keeps state, network, console, accessibility, and visual evidence for it. A performance reviewer then reads the change for loading, rendering, and interaction costs.
+
+In order, starting from `test-interface-in-browser`:
+
+1. test: `test-interface-in-browser`
+2. review: `web-performance-reviewer`, when the change may affect loading, rendering, or interaction cost
+
+Also installed, outside the order: `playwright-local-isolated`.
+
+Install: `npx @youdede/toolkit add-pack browser-verification --target <runtime> --scope project`
+
+## daily-driver
+
+**Daily driver** (development). Splits a change into independently verifiable slices, checks that refactors keep observable behavior, and turns the result into a review brief and a pull-request narrative. Guards stop oversized diffs and unsafe shell commands while the work happens.
+
+In order, starting from `deliver-incremental-change`:
+
+1. deliver: `deliver-incremental-change`
+2. equivalence: `refactor-equivalence-reviewer`, when a slice is meant to leave observable behavior unchanged
+3. brief: `assemble-review-brief`
+4. pull-request: `prepare-reviewable-pull-request`
+
+Also installed, outside the order: `large-diff-review-guard`, `shell-command-guard`.
+
+Install: `npx @youdede/toolkit add-pack daily-driver --target <runtime> --scope project`
+
+## data-change-safety
+
+**Data change safety** (data). Reviews a migration plan for SQL hazards and an evidenced rollout, checks the schema change against its real readers and writers, and asks a specialist for an independent risk read. Guards require approval for destructive migration actions and stop unsafe shell commands.
+
+In order, starting from `review-database-migration-plan`:
+
+1. plan-review: `review-database-migration-plan`
+2. schema-review: `review-schema-evolution`, when the change alters a schema that existing readers or writers depend on
+3. risk-review: `migration-risk-reviewer`, when an independent read of the migration risk is wanted
+
+Also installed, outside the order: `migration-safety-guard`, `shell-command-guard`.
+
+Install: `npx @youdede/toolkit add-pack data-change-safety --target <runtime> --scope project`
+
+## infrastructure-change-readiness
+
+**Infrastructure change readiness** (operations). Plans an infrastructure change from current state through staged transition, verification, and recovery. Two independent reviews follow: one of the infrastructure-as-code delta for replacement and blast radius, one of backup, restore, and failover evidence.
+
+In order, starting from `plan-infrastructure-change`:
+
+1. plan: `plan-infrastructure-change`
+2. review: `infrastructure-change-reviewer`, when the planned change exists as an infrastructure-as-code delta
+3. recovery: `disaster-recovery-readiness-auditor`, when the change touches backup, restore, or failover paths
+
+Install: `npx @youdede/toolkit add-pack infrastructure-change-readiness --target <runtime> --scope project`
+
+## mcp-baseline
+
+**MCP baseline** (development). Installs three read-only MCP servers for files, git history, and allowlisted web fetches, with a guard that blocks calls to MCP tools that are not pinned or whose description changed. A procedure designs new servers with narrow authority, and two reviews check tool boundaries and the server surface.
+
+In order, starting from `author-mcp-server-contract`:
+
+1. contract: `author-mcp-server-contract`
+2. boundaries: `review-agent-tool-boundaries`
+3. review: `mcp-trust-boundary-reviewer`, when an independent read of the server surface is wanted
+
+Also installed, outside the order: `mcp-capability-drift-guard`, `allowlisted-fetch-readonly`, `repository-git-readonly`, `workspace-files-readonly`.
+
+Install: `npx @youdede/toolkit add-pack mcp-baseline --target <runtime> --scope project`
+
+## mobile-release-readiness
+
+**Mobile release readiness** (operations). Verifies a mobile release candidate across identity, signing evidence, journeys, compatibility, rollout, and recovery, then asks for an independent reliability and accessibility read. Guards stop store uploads from a dirty tree or with inconsistent versions.
+
+In order, starting from `verify-mobile-release-readiness`:
+
+1. verify: `verify-mobile-release-readiness`
+2. review: `mobile-reliability-accessibility-reviewer`, when a journey needs an independent read of its reliability and accessibility evidence
+
+Also installed, outside the order: `release-clean-state-guard`, `release-version-consistency-guard`, `shell-command-guard`.
+
+Install: `npx @youdede/toolkit add-pack mobile-release-readiness --target <runtime> --scope project`
+
+## plan-and-verify-loop
+
+**Plan and verify loop** (development). Drafts a plan whose steps cite the code they touch, executes it in checkpointed batches, and re-runs the declared checks before any completion claim is accepted. A guard enforces the order of phase evidence files, and a reviewer maps changed behavior to the tests that prove it.
+
+In order, starting from `draft-evidenced-plan`:
+
+1. plan: `draft-evidenced-plan`
+2. execute: `execute-verifiable-plan`
+3. test-gaps: `test-gap-reviewer`, when the tests may not prove every behavior the change adds
+4. verify: `verify-claims-against-output`
+
+Also installed, outside the order: `coding-style-baseline`, `testing-baseline`, `phase-gate-guard`.
+
+Install: `npx @youdede/toolkit add-pack plan-and-verify-loop --target <runtime> --scope project`
+
+## release-readiness
+
+**Release readiness** (operations). Audits the release evidence chain for the current version, asks for independent reads of the evidence and the rollout risk, and releases an exact revision through CI. Guards block real package publication during the session and require a clean tree and matching package and lockfile versions before any recognized publish command.
+
+In order, starting from `audit-release-evidence`:
+
+1. audit: `audit-release-evidence`
+2. evidence-review: `release-evidence-verifier`, when a release claim needs an independent check against its evidence
+3. risk-review: `release-risk-reviewer`, when rollout or rollback risk needs an independent read
+4. release: `verify-production-release`
+
+Also installed, outside the order: `release-clean-state-guard`, `release-version-consistency-guard`, `shell-command-guard`, `package-publish-guard`.
+
+Install: `npx @youdede/toolkit add-pack release-readiness --target <runtime> --scope project`
+
+## remote-review-evidence
+
+**Remote review evidence** (operations). Diagnoses a failing CI run from its logs, traces it to the earliest actionable divergence, and asks a specialist for an independent read of the evidence. A read-only GitHub server supplies run evidence when no logs are given.
+
+In order, starting from `diagnose-ci-failure`:
+
+1. diagnose: `diagnose-ci-failure`
+2. debug: `debug-ci-failure`, when the diagnosis needs a reproduced failure or a fix
+3. review: `ci-failure-analyst`, when an independent read of the failure evidence is wanted
+
+Also installed, outside the order: `github-readonly`.
+
+Install: `npx @youdede/toolkit add-pack remote-review-evidence --target <runtime> --scope project`
+
+## reviewable-change
+
+**Reviewable change** (development). Turns a bounded change into a review brief and a pull-request narrative, obtains an independent review, and weighs the feedback against the code before applying it. Guards stop oversized commits and unsafe shell commands.
+
+In order, starting from `assemble-review-brief`:
+
+1. brief: `assemble-review-brief`
+2. pull-request: `prepare-reviewable-pull-request`
+3. equivalence: `refactor-equivalence-reviewer`, when the change is meant to leave observable behavior unchanged
+4. review: `request-independent-code-review`
+5. feedback: `evaluate-code-review-feedback`, when review feedback has arrived
+
+Also installed, outside the order: `large-diff-review-guard`, `shell-command-guard`.
+
+Install: `npx @youdede/toolkit add-pack reviewable-change --target <runtime> --scope project`
+
+## secure-agent-boundaries
+
+**Secure agent boundaries** (security). Designs an agent integration with narrow tools and declared authority, then reviews its boundaries for injection, confused-deputy, and exfiltration risk. Five guards block outbound data leaks, sensitive file reads, calls to unpinned MCP tools, MCP calls to undeclared hosts, and unsafe shell commands.
+
+In order, starting from `author-mcp-server-contract`:
+
+1. design: `author-mcp-server-contract`
+2. boundaries: `review-agent-tool-boundaries`
+3. mcp-review: `mcp-trust-boundary-reviewer`, when the integration exposes an MCP server surface
+4. security-review: `application-security-reviewer`, when a risk crosses boundaries that no narrower reviewer covers
+
+Also installed, outside the order: `outbound-data-guard`, `sensitive-file-access-guard`, `mcp-capability-drift-guard`, `mcp-egress-guard`, `shell-command-guard`.
+
+Install: `npx @youdede/toolkit add-pack secure-agent-boundaries --target <runtime> --scope project`
+
+## session-continuity
+
+**Session continuity** (operations). Records hash-chained work checkpoints, verifies the ledger before it is trusted, and rebuilds working context in a new session with every claim cited. Hooks warn before compaction would lose context, append a receipt at session end, and restore the latest checkpoints at session start, and a reviewer audits past decision records before they are relied on.
+
+In order, starting from `record-work-checkpoint`:
+
+1. checkpoint: `record-work-checkpoint`
+2. verify: `verify-session-ledger`, when the ledger is about to be trusted in a new session
+3. resume: `resume-session-work`, when work continues in a new session
+4. decisions: `decision-record-reviewer`, when a past decision record is about to be relied on
+
+Also installed, outside the order: `compact-readiness-guard`, `session-checkpoint-guard`, `session-restore-guard`.
+
+Install: `npx @youdede/toolkit add-pack session-continuity --target <runtime> --scope project`
 
 ---
 

@@ -2,6 +2,16 @@
 
 All notable changes are recorded here. Versions follow Semantic Versioning; release entries are derived from reviewed pull requests and verified against the corresponding Git tag.
 
+## Unreleased
+
+### Added
+
+- Every pack has a description and a domain, which `pack-info` shows (`packs` also lists the domain), and the catalog carries Italian and Dutch translations of its summary, description, and step conditions, like any artifact. The pack catalog page gives each pack its own section with the order of its steps.
+
+### Fixed
+
+- The 22 OpenCode guard hooks load and block dangerous shell calls on OpenCode 2, which ignored them before. They still work on OpenCode 1.18.29 or later; earlier OpenCode 1 releases no longer load them. A shell call the guard cannot read is now blocked. Run `add` again for each installed OpenCode guard to replace the old plugin.
+
 ## 0.9.0 (2026-11-15)
 
 ### Added

@@ -1,10 +1,18 @@
 # Pack format
 
 A pack composes independently installable artifacts into one workflow. Its manifest follows
-[`pack.schema.json`](../schema/pack.schema.json). The two fields below are optional; a manifest
-without them stays valid.
+[`pack.schema.json`](../schema/pack.schema.json).
+
+## Description and domain
+
+Like an artifact, every pack has a `summary` (20-180 characters), a `description` (40-600
+characters) that says what the pack does and what its guards stop, and a `domain` from
+[`catalog/taxonomy.json`](../catalog/taxonomy.json). The domain is the one where the pack's
+outcome belongs, even when some members come from other domains.
 
 ## Entry and workflow
+
+Both fields are optional; a manifest without them stays valid.
 
 `entry` names the artifact ID of a required member with role `entrypoint` or `procedure`. It tells
 a reader where to start; installation does not run it.

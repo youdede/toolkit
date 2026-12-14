@@ -188,31 +188,69 @@ test('multiple native shell guards compose without settings or file collisions',
   }
 });
 
-test('OpenCode plugin blocks dangerous shell calls before execution', (context) => {
+test('OpenCode plugin blocks dangerous shell calls before execution on both plugin APIs', (context) => {
   const directory = temporary(context, 'youdede-opencode-hook-');
   installArtifact('shell-command-guard', { cwd: directory, target: 'opencode' });
   const plugin = path.join(directory, '.opencode', 'plugins', 'youdede-shell-command-guard.js');
   writeFileSync(path.join(path.dirname(plugin), 'package.json'), '{"type":"module"}\n');
+  // V1 (OpenCode 1.18.29+) calls server() and passes args on output; V2 calls setup() and hooks execute.before.
   const script = `
     import { pathToFileURL } from 'node:url';
-    const module = await import(pathToFileURL(process.argv[1]).href);
-    const hooks = await module.YoudedeGuardPlugin({ directory: process.argv[2] });
-    const command = process.argv[3];
+    const { default: plugin } = await import(pathToFileURL(process.argv[1]).href);
+    const [, , directory, api, command] = process.argv;
+    if (plugin.id !== 'youdede-shell-command-guard') throw new Error('unexpected id ' + plugin.id);
+    let run;
+    if (api === 'v1') {
+      const hooks = await plugin.server({ directory });
+      run = () => hooks['tool.execute.before']({ tool: 'bash' }, { args: { command } });
+    } else {
+      const registered = {};
+      // The plugin's own location does not exist, so an allowed call proves the session directory was used.
+      const session = { get: async ({ sessionID }) => {
+        if (sessionID !== 'ses_1') throw new Error('unknown session');
+        return { location: { directory } };
+      } };
+      await plugin.setup({ location: { directory: directory + '/missing' }, session, tool: { hook: async (name, callback) => { registered[name] = callback; } } });
+      run = () => registered['execute.before']({ tool: 'shell', sessionID: api === 'v2-unknown-session' ? 'ses_2' : 'ses_1', input: { command } });
+    }
     try {
-      await hooks['tool.execute.before']({ tool: 'bash' }, { args: { command } });
+      await run();
       process.stdout.write('allowed');
     } catch (error) {
       process.stderr.write(String(error.message));
       process.exitCode = 2;
     }
   `;
-  const run = (command) => spawnSync(process.execPath, ['--input-type=module', '-e', script, plugin, directory, command], { encoding: 'utf8' });
-  const allowed = run('pwd');
-  assert.equal(allowed.status, 0, allowed.stderr);
-  assert.equal(allowed.stdout, 'allowed');
-  const blocked = run('rm -rf /');
-  assert.equal(blocked.status, 2);
-  assert.match(blocked.stderr, /BLOCKED by shell-command-guard/);
+  for (const api of ['v1', 'v2']) {
+    const run = (command) => spawnSync(process.execPath, ['--input-type=module', '-e', script, plugin, directory, api, command], { encoding: 'utf8' });
+    const allowed = run('pwd');
+    assert.equal(allowed.status, 0, `${api}: ${allowed.stderr}`);
+    assert.equal(allowed.stdout, 'allowed');
+    const blocked = run('rm -rf /');
+    assert.equal(blocked.status, 2, api);
+    assert.match(blocked.stderr, /BLOCKED by shell-command-guard/);
+  }
+  // Shapes the policy cannot read fail closed on both APIs.
+  const probe = `
+    import { pathToFileURL } from 'node:url';
+    const { default: plugin } = await import(pathToFileURL(process.argv[1]).href);
+    const hooks = await plugin.server({ directory: process.argv[2] });
+    const registered = {};
+    await plugin.setup({ session: { get: async () => ({ location: { directory: process.argv[2] } }) }, tool: { hook: async (name, callback) => { registered[name] = callback; } } });
+    const shapes = [['Shell', { command: 'rm -rf /' }], ['shell', 'rm -rf /'], ['shell', { cmd: 'rm -rf /' }], ['bash', { command: ['rm', '-rf', '/'] }], ['shell', undefined], ['shell', { command: '  ' }]];
+    let allowed = 0;
+    for (const [tool, input] of shapes) {
+      for (const run of [() => hooks['tool.execute.before']({ tool }, { args: input }), () => registered['execute.before']({ tool, sessionID: 's', input })]) {
+        try { await run(); allowed += 1; } catch {}
+      }
+    }
+    process.stdout.write(String(allowed));
+  `;
+  const shapes = spawnSync(process.execPath, ['--input-type=module', '-e', probe, plugin, directory], { encoding: 'utf8' });
+  assert.equal(shapes.stdout, '0', shapes.stderr);
+  const unresolved = spawnSync(process.execPath, ['--input-type=module', '-e', script, plugin, directory, 'v2-unknown-session', 'pwd'], { encoding: 'utf8' });
+  assert.equal(unresolved.status, 2, 'a session whose directory cannot be read fails closed');
+  assert.match(unresolved.stderr, /could not resolve the session directory/);
   assert.deepEqual(doctor({ cwd: directory, target: 'opencode' }).findings, []);
   removeArtifact('shell-command-guard', { cwd: directory, target: 'opencode' });
 });

@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const allArtifacts = readJson('catalog/artifacts.json').artifacts;
+const allPacks = [...readJson('catalog/packs.json').packs].sort((left, right) => left.slug.localeCompare(right.slug));
 const problems = [];
 
 for (const locale of ['it', 'nl']) {
@@ -33,10 +34,23 @@ for (const locale of ['it', 'nl']) {
     }
   }
   for (const slug of Object.keys(bundle.narratives)) if (!known.has(slug)) problems.push(`${locale}: unknown artifact ${slug}`);
+
+  // Packs carry their own hash so the artifact hash, which downstream readers recompute, stays stable.
+  const packSource = allPacks.map(({ slug, summary, description, workflow = [] }) =>
+    [slug, summary, description, workflow.flatMap(({ signal }) => signal ? [signal] : [])]);
+  if (bundle.packSourceHash !== createHash('sha256').update(JSON.stringify(packSource)).digest('hex')) problems.push(`${locale}: source pack narratives changed`);
+  for (const [slug, summary, description, signals] of packSource) {
+    const translated = bundle.packs?.[slug];
+    if (!Array.isArray(translated?.signals) || translated.signals.length !== signals.length) { problems.push(`${locale}: incomplete narrative for pack ${slug}`); continue; }
+    for (const [english, localized] of [[summary, translated.summary], [description, translated.description], ...signals.map((value, index) => [value, translated.signals[index]])]) {
+      if (!localized?.trim() || localized === english) problems.push(`${locale}: untranslated narrative for pack ${slug}`);
+    }
+  }
+  for (const slug of Object.keys(bundle.packs || {})) if (!allPacks.some((pack) => pack.slug === slug)) problems.push(`${locale}: unknown pack ${slug}`);
 }
 
 if (problems.length) {
   for (const problem of problems) process.stderr.write(`${problem}\n`);
   process.exit(1);
 }
-process.stdout.write(`${allArtifacts.length} catalog narratives translated in it and nl\n`);
+process.stdout.write(`${allArtifacts.length} artifact and ${allPacks.length} pack narratives translated in it and nl\n`);

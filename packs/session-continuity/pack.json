@@ -6,6 +6,8 @@
   "name": "Session continuity",
   "version": "1.1.1",
   "summary": "Persist bounded hash-chained checkpoints, restore cited context, and verify continuity across sessions.",
+  "description": "Records hash-chained work checkpoints, verifies the ledger before it is trusted, and rebuilds working context in a new session with every claim cited. Hooks warn before compaction would lose context, append a receipt at session end, and restore the latest checkpoints at session start, and a reviewer audits past decision records before they are relied on.",
+  "domain": "operations",
   "outcomes": ["resumable-work", "verified-session-history"],
   "evidence": {
     "reportSchema": "../../schema/pack-evidence.schema.json",

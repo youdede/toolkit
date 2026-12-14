@@ -6,6 +6,8 @@
   "name": "Mobile release readiness",
   "version": "1.1.1",
   "summary": "Review mobile release evidence, accessibility, and reliability. Guards stop fastlane-action, EAS, Xcode, and Gradle uploads from a dirty tree or bad versions; custom lanes pass.",
+  "description": "Verifies a mobile release candidate across identity, signing evidence, journeys, compatibility, rollout, and recovery, then asks for an independent reliability and accessibility read. Guards stop store uploads from a dirty tree or with inconsistent versions.",
+  "domain": "operations",
   "outcomes": [
     "mobile-release-evidence",
     "safe-publication"

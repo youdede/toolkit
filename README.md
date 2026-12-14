@@ -24,7 +24,7 @@ A catalog of <!-- stat:artifact-count -->319<!-- /stat --> things you can instal
 - **<!-- stat:skill-count -->170<!-- /stat --> skills**: procedures an agent loads when a task matches. Each one states what it does, what evidence it requires, and what it refuses to do.
 - **<!-- stat:hook-count -->64<!-- /stat --> hooks**: deterministic checks on an agent's tool calls and session events. Most inspect a command or file write before it runs and block it; a few only observe and warn. No model in the decision path. `commit-guard` scans staged blobs for secrets. `protected-branch-guard` refuses a force push to `main`.
 - **<!-- stat:subagent-count -->62<!-- /stat --> subagents**: specialists with a deliberately narrow brief, no authority to edit or approve anything, and a required section for what they could not verify.
-- **<!-- stat:pack-count -->13<!-- /stat --> packs**: the above composed into versioned outcomes, with explicit member-to-evidence mappings and behavioral evaluations. The workflow packs include `plan-and-verify-loop`, `session-continuity`, `daily-driver`, `mcp-baseline`, `remote-review-evidence`, and `browser-verification`.
+- **<!-- stat:pack-count -->13<!-- /stat --> packs**: the above composed into versioned outcomes, with explicit member-to-evidence mappings and behavioral evaluations. Each pack names where to start and the order of its steps, and has a description, a domain, and Italian and Dutch translations like any artifact.
 
 Every artifact is MIT-licensed plain text, inspectable before install.
 

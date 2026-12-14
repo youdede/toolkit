@@ -3478,5 +3478,111 @@
         "Non aggira protezioni anti-bot o limiti di frequenza, e non controlla siti che l'utente non può autorizzare."
       ]
     }
+  },
+  "packSourceHash": "5cb5beee6c2da3ed43f70b55c977a8acc6169483feed861bfd4be61654b55f40",
+  "packs": {
+    "accessibility-assurance": {
+      "summary": "Pianifica, impone e verifica in modo indipendente il comportamento accessibile dell'interfaccia a partire dalle evidenze nel codice.",
+      "description": "Pianifica le evidenze di accessibilità per un insieme di percorsi, li prova con un vero screen reader e con l'osservazione diretta del processo, e collega i risultati a un insieme di requisiti dichiarato. Tre guardie bloccano le modifiche che nascondono lo stato di focus, tolgono le relazioni di accessibilità dal markup o impediscono ai password manager e all'incolla di funzionare nei campi di accesso, e due revisori danno una lettura indipendente del codice e dei percorsi.",
+      "signals": [
+        "un percorso va provato con un vero screen reader",
+        "un processo chiede all'utente di ricordare, reinserire o autenticarsi",
+        "il codice dell'interfaccia richiede una lettura indipendente sull'accessibilità",
+        "le evidenze raccolte su un percorso richiedono un verdetto indipendente",
+        "un responsabile deve vedere i risultati collegati a un insieme di requisiti dichiarato"
+      ]
+    },
+    "browser-verification": {
+      "summary": "Esercita un'interfaccia locale non autenticata in un browser isolato, conserva le evidenze del percorso e rivede la modifica per i rischi di prestazioni web.",
+      "description": "Esegue un percorso delimitato in un browser locale isolato e ne conserva le evidenze di stato, rete, console, accessibilità e aspetto visivo. Un revisore delle prestazioni legge poi la modifica per i costi di caricamento, rendering e interazione.",
+      "signals": [
+        "la modifica può incidere sui costi di caricamento, rendering o interazione"
+      ]
+    },
+    "daily-driver": {
+      "summary": "Consegna modifiche incrementali delimitate, prepara le evidenze per la revisione e impedisce diff non revisionabili.",
+      "description": "Divide una modifica in parti verificabili una per una, controlla che i refactoring non cambino il comportamento osservabile e trasforma il risultato in un riepilogo per la revisione e nel testo di una pull request. Durante il lavoro le guardie fermano i diff troppo grandi e i comandi di shell non sicuri.",
+      "signals": [
+        "una parte non deve cambiare il comportamento osservabile"
+      ]
+    },
+    "data-change-safety": {
+      "summary": "Rivede modifiche di schema e migrazioni con controlli di sicurezza deterministici e un'analisi del rischio indipendente.",
+      "description": "Rivede un piano di migrazione per i rischi SQL e per un rilascio documentato, controlla la modifica di schema rispetto a chi legge e scrive davvero quei dati, e chiede a uno specialista una lettura indipendente del rischio. Le guardie chiedono un'approvazione per le operazioni di migrazione distruttive e fermano i comandi di shell non sicuri.",
+      "signals": [
+        "la modifica altera uno schema da cui dipendono lettori o scrittori esistenti",
+        "serve una lettura indipendente del rischio della migrazione"
+      ]
+    },
+    "infrastructure-change-readiness": {
+      "summary": "Pianifica una modifica dell'infrastruttura a tappe e rivede in modo indipendente ciclo di vita, raggio d'impatto e capacità di ripristino.",
+      "description": "Pianifica una modifica dell'infrastruttura dallo stato attuale fino alla transizione a tappe, alla verifica e al ripristino. Seguono due revisioni indipendenti: una del delta infrastructure-as-code per sostituzioni e raggio d'impatto, una delle evidenze di backup, ripristino e failover.",
+      "signals": [
+        "la modifica pianificata esiste come delta infrastructure-as-code",
+        "la modifica tocca i percorsi di backup, ripristino o failover"
+      ]
+    },
+    "mcp-baseline": {
+      "summary": "Installa una base MCP in sola lettura e protetta, con autorità dichiarate e una revisione indipendente dei confini di fiducia.",
+      "description": "Installa tre server MCP in sola lettura per file, storia git e richieste web consentite, con una guardia che blocca le chiamate a strumenti MCP non fissati o la cui descrizione è cambiata. Una procedura progetta nuovi server con autorità ristrette, e due revisioni controllano i confini degli strumenti e la superficie del server.",
+      "signals": [
+        "serve una lettura indipendente della superficie del server"
+      ]
+    },
+    "mobile-release-readiness": {
+      "summary": "Rivede evidenze di rilascio, accessibilità e affidabilità per le app mobile. Le guardie fermano i caricamenti fastlane-action, EAS, Xcode e Gradle da un albero non pulito o con versioni errate; le lane personalizzate passano.",
+      "description": "Verifica una versione candidata di un'app mobile per identità, evidenze di firma, percorsi, compatibilità, rilascio e ripristino, poi chiede una lettura indipendente su affidabilità e accessibilità. Le guardie fermano i caricamenti sugli store da un albero non pulito o con versioni incoerenti.",
+      "signals": [
+        "un percorso richiede una lettura indipendente delle sue evidenze di affidabilità e accessibilità"
+      ]
+    },
+    "plan-and-verify-loop": {
+      "summary": "Convalida l'ordine dei file di evidenza delle fasi in .youdede/phases/ e verifica in modo indipendente le dichiarazioni di completamento.",
+      "description": "Scrive un piano i cui passi citano il codice che toccano, lo esegue a blocchi con punti di controllo e riesegue i controlli dichiarati prima di accettare qualsiasi dichiarazione di completamento. Una guardia impone l'ordine dei file di evidenza delle fasi, e un revisore collega il comportamento modificato ai test che lo dimostrano.",
+      "signals": [
+        "i test potrebbero non dimostrare ogni comportamento che la modifica aggiunge"
+      ]
+    },
+    "release-readiness": {
+      "summary": "Costruisce una decisione di rilascio basata sulle evidenze e ferma la pubblicazione da uno stato del repository non sicuro.",
+      "description": "Controlla la catena di evidenze del rilascio per la versione corrente, chiede letture indipendenti delle evidenze e del rischio di rilascio, e rilascia una revisione esatta tramite la CI. Le guardie bloccano la vera pubblicazione dei pacchetti durante la sessione e richiedono un albero pulito e versioni coerenti tra pacchetto e lockfile prima di ogni comando di pubblicazione riconosciuto.",
+      "signals": [
+        "una dichiarazione di rilascio richiede un controllo indipendente rispetto alle sue evidenze",
+        "il rischio di rilascio o di rollback richiede una lettura indipendente"
+      ]
+    },
+    "remote-review-evidence": {
+      "summary": "Raccoglie evidenze GitHub delimitate in sola lettura e trasforma le evidenze di una CI fallita in una diagnosi tracciabile.",
+      "description": "Diagnostica un'esecuzione CI fallita dai suoi log, la riconduce alla prima divergenza su cui si può agire e chiede a uno specialista una lettura indipendente delle evidenze. Un server GitHub in sola lettura fornisce le evidenze dell'esecuzione quando i log non sono forniti.",
+      "signals": [
+        "la diagnosi richiede un errore riprodotto o una correzione",
+        "serve una lettura indipendente delle evidenze dell'errore"
+      ]
+    },
+    "reviewable-change": {
+      "summary": "Prepara modifiche al codice delimitate, ottiene una revisione indipendente e impedisce commit troppo grandi per essere revisionati.",
+      "description": "Trasforma una modifica delimitata in un riepilogo per la revisione e nel testo di una pull request, ottiene una revisione indipendente e valuta i commenti rispetto al codice prima di applicarli. Le guardie fermano i commit troppo grandi e i comandi di shell non sicuri.",
+      "signals": [
+        "la modifica non deve cambiare il comportamento osservabile",
+        "sono arrivati i commenti della revisione"
+      ]
+    },
+    "secure-agent-boundaries": {
+      "summary": "Progetta integrazioni per agenti, ne rivede il confine di fiducia e blocca le vie evidenti di esposizione dei dati.",
+      "description": "Progetta un'integrazione per agenti con strumenti ristretti e autorità dichiarate, poi ne rivede i confini per i rischi di injection, confused deputy ed esfiltrazione. Cinque guardie bloccano le fughe di dati in uscita, le letture di file sensibili, le chiamate a strumenti MCP non fissati, le chiamate MCP verso host non dichiarati e i comandi di shell non sicuri.",
+      "signals": [
+        "l'integrazione espone la superficie di un server MCP",
+        "un rischio attraversa confini che nessun revisore più specifico copre"
+      ]
+    },
+    "session-continuity": {
+      "summary": "Conserva punti di controllo delimitati e concatenati con hash, ripristina un contesto con citazioni e verifica la continuità tra sessioni.",
+      "description": "Registra punti di controllo del lavoro concatenati con hash, verifica il registro prima di fidarsene e ricostruisce il contesto di lavoro in una nuova sessione citando ogni affermazione. Gli hook avvisano prima che la compattazione faccia perdere contesto, aggiungono una ricevuta a fine sessione e ripristinano gli ultimi punti di controllo all'inizio della sessione, e un revisore controlla le decisioni passate prima che vengano usate.",
+      "signals": [
+        "ci si sta per fidare del registro in una nuova sessione",
+        "il lavoro continua in una nuova sessione",
+        "si sta per fare affidamento su una decisione registrata in passato"
+      ]
+    }
   }
 }

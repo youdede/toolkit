@@ -488,7 +488,8 @@ function createWorkflowFixture(context) {
   const directory = path.join(root, 'packs', 'review-flow');
   const manifest = {
     $schema: '../../schema/pack.schema.json', schemaVersion: 1, id: 'pack/review-flow', slug: 'review-flow',
-    name: 'Review workflow', version: '1.0.0', summary: 'Collect and independently verify a bounded review.', outcomes: ['reviewed'],
+    name: 'Review workflow', version: '1.0.0', summary: 'Collect and independently verify a bounded review.',
+    description: 'Collects review material, then asks an independent verifier to check it.', domain: 'development', outcomes: ['reviewed'],
     entry, workflow: [{ member: entry, phase: 'collect' }, { member: specialist, phase: 'verify', signal: 'Review material is available' }, { member: entry, phase: 'report' }],
     members: [
       { artifactId: entry, role: 'procedure', required: true },
@@ -498,6 +499,7 @@ function createWorkflowFixture(context) {
   };
   writeJson(path.join(directory, 'pack.json'), manifest);
   writeJson(path.join(directory, 'evaluations', 'behavioral.json'), {});
+  writeJson(path.join(root, 'catalog', 'taxonomy.json'), { domains: { development: ['testing'] } });
   const artifacts = loadArtifacts(root);
   const check = (value = manifest) => validatePack({ manifest: value, directory }, new Set(artifacts.map(({ manifest: item }) => item.id)), artifacts, root);
   return { root, cwd, directory, manifest, artifacts, check, entry, outsider, specialist };
@@ -575,4 +577,10 @@ test('every shipped pack that declares an order starts it from its entry', () =>
   const declared = loadPacks().filter(({ manifest }) => manifest.workflow);
   assert.ok(declared.length > 0);
   for (const { manifest } of declared) assert.equal(manifest.workflow[0].member, manifest.entry, manifest.id);
+});
+
+test('a pack domain must be a string naming a taxonomy domain', (context) => {
+  const fixture = createWorkflowFixture(context);
+  fixture.manifest.domain = ['development'];
+  assert.ok(fixture.check().some((error) => /unknown domain/.test(error)));
 });
