@@ -33,6 +33,10 @@ function normalizeArguments(value) {
   return output;
 }
 
+function isShell(tool) {
+  return typeof tool === 'string' && ['bash', 'shell'].includes(tool.toLowerCase());
+}
+
 function policyMessage(child) {
   const message = String(child.stderr || '').trim();
   return message && message.length <= 64 * 1024 ? message : 'Blocked because the installed deterministic guard could not complete safely.';
@@ -40,7 +44,11 @@ function policyMessage(child) {
 
 // Runs the bundled policy core on one shell call and throws to block it.
 function guard(tool, args, directory) {
-  if (!['bash', 'shell'].includes(tool)) return;
+  if (!isShell(tool)) return;
+  // A shell call the policy cannot read is blocked, never waved through.
+  if (typeof args?.command !== 'string' || !args.command.trim()) {
+    throw new Error('Blocked because the deterministic guard could not read the shell command.');
+  }
   const ownPath = fileURLToPath(import.meta.url);
   const corePath = ownPath.replace(/\.js$/, '.core.mjs');
   const requestedCwd = args?.workdir ?? args?.working_directory;
@@ -49,7 +57,7 @@ function guard(tool, args, directory) {
     : (directory || process.cwd());
   const envelope = {
     hook_event_name: 'PreToolUse',
-    tool_name: TOOL_NAMES[tool] || tool,
+    tool_name: TOOL_NAMES[tool.toLowerCase()],
     tool_input: normalizeArguments(args),
     cwd
   };
@@ -75,7 +83,18 @@ export default {
   // Installed as youdede-<slug>.js, so the file name is a unique plugin id.
   id: path.basename(fileURLToPath(import.meta.url), '.js'),
   async setup(ctx) {
-    await ctx.tool.hook('execute.before', (event) => guard(event.tool, event.input, ctx.location?.directory));
+    await ctx.tool.hook('execute.before', async (event) => {
+      if (!isShell(event.tool)) return;
+      // ctx.location is where the plugin loaded, not the calling session, so read the session's own directory.
+      let directory;
+      try {
+        const { location, subpath } = await ctx.session.get({ sessionID: event.sessionID });
+        directory = path.join(location.directory, subpath || '');
+      } catch {
+        throw new Error('Blocked because the deterministic guard could not resolve the session directory.');
+      }
+      guard(event.tool, event.input, directory);
+    });
   },
   async server({ directory }) {
     return {
