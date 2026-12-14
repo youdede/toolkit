@@ -3478,5 +3478,111 @@
         "Het omzeilt geen botbescherming of snelheidslimieten en controleert geen sites die de gebruiker niet mag laten controleren."
       ]
     }
+  },
+  "packSourceHash": "5cb5beee6c2da3ed43f70b55c977a8acc6169483feed861bfd4be61654b55f40",
+  "packs": {
+    "accessibility-assurance": {
+      "summary": "Plant, bewaakt en verifieert onafhankelijk toegankelijk interfacegedrag op basis van bewijs uit de broncode.",
+      "description": "Plant het toegankelijkheidsbewijs voor een reeks gebruikerstrajecten, test ze met een echte schermlezer en een geobserveerde doorloop van het proces, en koppelt de resultaten aan een opgegeven set eisen. Drie guards blokkeren wijzigingen die focusstijlen verbergen, toegankelijkheidsrelaties uit de markup halen of wachtwoordbeheerders en plakken in inlogvelden tegenhouden, en twee reviewers lezen code en trajecten onafhankelijk.",
+      "signals": [
+        "een traject een test met een echte schermlezer nodig heeft",
+        "een proces de gebruiker vraagt iets te onthouden, opnieuw in te voeren of zich aan te melden",
+        "de interfacecode een onafhankelijke toegankelijkheidsreview nodig heeft",
+        "het verzamelde bewijs van een traject een onafhankelijk oordeel nodig heeft",
+        "een eigenaar de resultaten gekoppeld aan een opgegeven set eisen nodig heeft"
+      ]
+    },
+    "browser-verification": {
+      "summary": "Doorloopt een lokale interface zonder aanmelding in een geïsoleerde browser, bewaart bewijs per traject en beoordeelt de wijziging op risico's voor webprestaties.",
+      "description": "Voert een afgebakend traject uit in een geïsoleerde lokale browser en bewaart daarvan bewijs over status, netwerk, console, toegankelijkheid en weergave. Daarna leest een prestatiereviewer de wijziging op kosten voor laden, renderen en interactie.",
+      "signals": [
+        "de wijziging de kosten van laden, renderen of interactie kan beïnvloeden"
+      ]
+    },
+    "daily-driver": {
+      "summary": "Levert afgebakende stapsgewijze wijzigingen, bereidt bewijs voor de review voor en voorkomt diffs die niet te reviewen zijn.",
+      "description": "Deelt een wijziging op in delen die elk afzonderlijk te verifiëren zijn, controleert dat refactorings het waarneembare gedrag behouden en maakt van het resultaat een reviewsamenvatting en een pull-requesttekst. Tijdens het werk houden guards te grote diffs en onveilige shellopdrachten tegen.",
+      "signals": [
+        "een deel het waarneembare gedrag ongewijzigd hoort te laten"
+      ]
+    },
+    "data-change-safety": {
+      "summary": "Beoordeelt schema- en migratiewijzigingen met deterministische veiligheidscontroles en een onafhankelijke risicoanalyse.",
+      "description": "Beoordeelt een migratieplan op SQL-risico's en een onderbouwde uitrol, toetst de schemawijziging aan de echte lezers en schrijvers, en vraagt een specialist om een onafhankelijke risicobeoordeling. Guards vragen goedkeuring voor destructieve migratieacties en houden onveilige shellopdrachten tegen.",
+      "signals": [
+        "de wijziging een schema aanpast waarvan bestaande lezers of schrijvers afhangen",
+        "een onafhankelijke beoordeling van het migratierisico gewenst is"
+      ]
+    },
+    "infrastructure-change-readiness": {
+      "summary": "Plant een gefaseerde infrastructuurwijziging en beoordeelt onafhankelijk het bewijs voor levenscyclus, impactradius en herstel.",
+      "description": "Plant een infrastructuurwijziging van de huidige toestand via een gefaseerde overgang tot verificatie en herstel. Daarna volgen twee onafhankelijke reviews: een van de infrastructure-as-code-delta op vervanging en impactradius, een van het bewijs voor back-up, herstel en failover.",
+      "signals": [
+        "de geplande wijziging als infrastructure-as-code-delta bestaat",
+        "de wijziging paden voor back-up, herstel of failover raakt"
+      ]
+    },
+    "mcp-baseline": {
+      "summary": "Installeert een beveiligde alleen-lezen MCP-basis met opgegeven bevoegdheden en een onafhankelijke review van de vertrouwensgrens.",
+      "description": "Installeert drie alleen-lezen MCP-servers voor bestanden, git-geschiedenis en toegestane webverzoeken, met een guard die aanroepen blokkeert naar MCP-tools die niet vastgepind zijn of waarvan de beschrijving veranderd is. Een procedure ontwerpt nieuwe servers met beperkte bevoegdheden, en twee reviews controleren de grenzen van de tools en het oppervlak van de server.",
+      "signals": [
+        "een onafhankelijke beoordeling van het serveroppervlak gewenst is"
+      ]
+    },
+    "mobile-release-readiness": {
+      "summary": "Beoordeelt releasebewijs, toegankelijkheid en betrouwbaarheid van mobiele apps. Guards houden fastlane-action-, EAS-, Xcode- en Gradle-uploads tegen vanuit een niet-schone werkmap of met foute versies; eigen lanes gaan door.",
+      "description": "Verifieert een mobiele releasekandidaat op identiteit, bewijs van ondertekening, trajecten, compatibiliteit, uitrol en herstel, en vraagt daarna om een onafhankelijke beoordeling van betrouwbaarheid en toegankelijkheid. Guards houden uploads naar de stores tegen vanuit een niet-schone werkmap of met inconsistente versies.",
+      "signals": [
+        "een traject een onafhankelijke beoordeling van het bewijs voor betrouwbaarheid en toegankelijkheid nodig heeft"
+      ]
+    },
+    "plan-and-verify-loop": {
+      "summary": "Valideert de volgorde van fasebewijsbestanden onder .youdede/phases/ en verifieert claims over voltooiing onafhankelijk.",
+      "description": "Stelt een plan op waarvan elke stap de code noemt die hij raakt, voert het uit in blokken met controlepunten en voert de opgegeven controles opnieuw uit voordat een claim over voltooiing wordt aanvaard. Een guard bewaakt de volgorde van de fasebewijsbestanden, en een reviewer koppelt gewijzigd gedrag aan de tests die het bewijzen.",
+      "signals": [
+        "de tests mogelijk niet elk gedrag bewijzen dat de wijziging toevoegt"
+      ]
+    },
+    "release-readiness": {
+      "summary": "Bouwt een releasebeslissing op bewijs en houdt publicatie vanuit een onveilige repositorystatus tegen.",
+      "description": "Controleert de bewijsketen van de release voor de huidige versie, vraagt om onafhankelijke beoordelingen van het bewijs en het uitrolrisico, en brengt een exacte revisie uit via CI. Guards blokkeren echte pakketpublicatie tijdens de sessie en eisen een schone werkmap en overeenkomende versies in pakket en lockfile voor elke herkende publicatieopdracht.",
+      "signals": [
+        "een releaseclaim een onafhankelijke controle tegen het bewijs nodig heeft",
+        "het risico van uitrol of terugdraaien een onafhankelijke beoordeling nodig heeft"
+      ]
+    },
+    "remote-review-evidence": {
+      "summary": "Verzamelt afgebakend GitHub-bewijs in alleen-lezenmodus en maakt van het bewijs van een mislukte CI een herleidbare diagnose.",
+      "description": "Stelt een diagnose van een mislukte CI-run op basis van de logs, herleidt die tot de eerste afwijking waar iets mee te doen is, en vraagt een specialist om een onafhankelijke beoordeling van het bewijs. Een alleen-lezen GitHub-server levert het bewijs van de run als er geen logs zijn meegegeven.",
+      "signals": [
+        "de diagnose een gereproduceerde fout of een oplossing nodig heeft",
+        "een onafhankelijke beoordeling van het foutbewijs gewenst is"
+      ]
+    },
+    "reviewable-change": {
+      "summary": "Bereidt afgebakende codewijzigingen voor, regelt een onafhankelijke review en voorkomt commits die te groot zijn om te reviewen.",
+      "description": "Maakt van een afgebakende wijziging een reviewsamenvatting en een pull-requesttekst, regelt een onafhankelijke review en weegt de feedback af tegen de code voordat die wordt toegepast. Guards houden te grote commits en onveilige shellopdrachten tegen.",
+      "signals": [
+        "de wijziging het waarneembare gedrag ongewijzigd hoort te laten",
+        "er reviewfeedback is binnengekomen"
+      ]
+    },
+    "secure-agent-boundaries": {
+      "summary": "Ontwerpt integraties voor agents, beoordeelt hun vertrouwensgrens en blokkeert voor de hand liggende manieren waarop data uitlekt.",
+      "description": "Ontwerpt een integratie voor agents met beperkte tools en opgegeven bevoegdheden, en beoordeelt daarna de grenzen op risico's van injectie, confused deputy en exfiltratie. Vijf guards blokkeren uitgaande datalekken, het lezen van gevoelige bestanden, aanroepen naar niet-vastgepinde MCP-tools, MCP-aanroepen naar niet-opgegeven hosts en onveilige shellopdrachten.",
+      "signals": [
+        "de integratie het oppervlak van een MCP-server blootstelt",
+        "een risico grenzen overschrijdt die geen specifiekere reviewer dekt"
+      ]
+    },
+    "session-continuity": {
+      "summary": "Bewaart afgebakende, met hashes gekoppelde controlepunten, herstelt context met bronvermelding en verifieert de continuïteit tussen sessies.",
+      "description": "Legt met hashes gekoppelde controlepunten van het werk vast, verifieert het logboek voordat het wordt vertrouwd en bouwt de werkcontext in een nieuwe sessie opnieuw op met een bron bij elke bewering. Hooks waarschuwen voordat compactie context laat verdwijnen, voegen aan het eind van een sessie een ontvangstbewijs toe en herstellen bij de start de laatste controlepunten, en een reviewer controleert eerdere beslissingen voordat erop wordt gebouwd.",
+      "signals": [
+        "het logboek in een nieuwe sessie vertrouwd gaat worden",
+        "het werk in een nieuwe sessie verdergaat",
+        "er op een eerder vastgelegde beslissing gebouwd gaat worden"
+      ]
+    }
   }
 }

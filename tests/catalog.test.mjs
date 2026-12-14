@@ -226,12 +226,16 @@ test('pack validation enforces its strict public schema surface', () => {
   record.manifest.evidence.unexpected = true;
   record.manifest.evidence.outcomeEvidence[0].extra = true;
   record.manifest.members[0].extra = true;
+  record.manifest.description = 'too short';
+  record.manifest.domain = 'gardening';
   const errors = validatePack(record, new Set(repository.artifacts.map(({ manifest }) => manifest.id)), repository.artifacts);
   assert.ok(errors.some((error) => /unexpected property 'unexpected'/.test(error)));
   assert.ok(errors.some((error) => /invalid slug/.test(error)));
   assert.ok(errors.some((error) => /evidence has unexpected property 'unexpected'/.test(error)));
   assert.ok(errors.some((error) => /outcomeEvidence\[0\].*unexpected property 'extra'/.test(error)));
   assert.ok(errors.some((error) => /members\[0\].*unexpected property 'extra'/.test(error)));
+  assert.ok(errors.includes('description must contain 40-600 characters'));
+  assert.ok(errors.includes("unknown domain 'gardening'"));
 });
 
 test('hook adapter validation rejects unknown lifecycle events', () => {

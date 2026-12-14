@@ -508,13 +508,14 @@ async function main() {
           name: manifest.name,
           version: manifest.version,
           summary: manifest.summary,
+          domain: manifest.domain,
           memberCount: manifest.members.length
         }))
       }, null, 2));
       return;
     }
     for (const { manifest } of packs) {
-      process.stdout.write(`${manifest.slug.padEnd(32)} ${manifest.members.length} members\n  ${manifest.summary}\n`);
+      process.stdout.write(`${manifest.slug.padEnd(32)} ${manifest.domain}, ${manifest.members.length} members\n  ${manifest.summary}\n`);
     }
     process.stdout.write(`\n${packs.length} pack(s).\n`);
     return;
@@ -538,6 +539,8 @@ async function main() {
         name: manifest.name,
         version: manifest.version,
         summary: manifest.summary,
+        description: manifest.description,
+        domain: manifest.domain,
         outcomes: manifest.outcomes,
         members: manifest.members.map(({ artifactId, role, required }) => ({ artifactId, role, required })),
         ...packFlow(manifest),
@@ -548,7 +551,7 @@ async function main() {
       write(JSON.stringify(result, null, 2));
       return;
     }
-    process.stdout.write(`${manifest.name} ${manifest.version}\n${manifest.id}\n\n${manifest.summary}\n\nOutcomes: ${manifest.outcomes.join(', ')}\nEvidence: ledger-linked; schema ${manifest.evidence.reportSchema}\nMembers:\n`);
+    process.stdout.write(`${manifest.name} ${manifest.version}\n${manifest.id} (${manifest.domain})\n\n${manifest.summary}\n\n${manifest.description}\n\nOutcomes: ${manifest.outcomes.join(', ')}\nEvidence: ledger-linked; schema ${manifest.evidence.reportSchema}\nMembers:\n`);
     for (const member of manifest.members) process.stdout.write(`- ${member.artifactId} (${member.role}${member.required ? ', required' : ', optional'})\n`);
     if (manifest.entry) process.stdout.write(`\nStart with: ${manifest.entry}\n`);
     for (const [index, step] of (manifest.workflow ?? []).entries()) process.stdout.write(`${index + 1}. ${step.phase}: ${step.member}${step.signal ? ` (when ${step.signal})` : ''}\n`);

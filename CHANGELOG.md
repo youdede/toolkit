@@ -2,6 +2,12 @@
 
 All notable changes are recorded here. Versions follow Semantic Versioning; release entries are derived from reviewed pull requests and verified against the corresponding Git tag.
 
+## Unreleased
+
+### Added
+
+- Every pack has a description and a domain, which `pack-info` shows, and the catalog carries Italian and Dutch translations of its summary, description, and step conditions, like any artifact. The pack catalog page gives each pack its own section with the order of its steps.
+
 ## 0.9.0 (2026-11-15)
 
 ### Added

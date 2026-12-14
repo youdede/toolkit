@@ -6,6 +6,8 @@
   "name": "Browser verification",
   "version": "1.0.2",
   "summary": "Exercise an unauthenticated local interface in an isolated browser, preserve journey-level evidence, and review the change for web performance risks.",
+  "description": "Runs a bounded journey in an isolated local browser and keeps state, network, console, accessibility, and visual evidence for it. A performance reviewer then reads the change for loading, rendering, and interaction costs.",
+  "domain": "development",
   "outcomes": ["local-browser-verification"],
   "evidence": {
     "reportSchema": "../../schema/pack-evidence.schema.json",

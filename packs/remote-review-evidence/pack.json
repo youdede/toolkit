@@ -6,6 +6,8 @@
   "name": "Remote review evidence",
   "version": "1.0.1",
   "summary": "Collect bounded GitHub evidence in read-only mode and turn failing CI evidence into a traceable diagnosis.",
+  "description": "Diagnoses a failing CI run from its logs, traces it to the earliest actionable divergence, and asks a specialist for an independent read of the evidence. A read-only GitHub server supplies run evidence when no logs are given.",
+  "domain": "operations",
   "outcomes": ["remote-review-evidence", "ci-failure-diagnosis"],
   "evidence": {
     "reportSchema": "../../schema/pack-evidence.schema.json",

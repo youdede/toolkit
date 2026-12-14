@@ -6,6 +6,8 @@
   "name": "Release readiness",
   "version": "1.2.1",
   "summary": "Build an evidence-backed release decision and stop publication from unsafe repository state.",
+  "description": "Audits the release evidence chain for the current version, asks for independent reads of the evidence and the rollout risk, and releases an exact revision through CI. Guards block real package publication during the session and require a clean tree and matching package and lockfile versions before any recognized publish command.",
+  "domain": "operations",
   "outcomes": [
     "release-evidence",
     "safe-publication"

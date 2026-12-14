@@ -103,13 +103,23 @@ function packsPage(packs) {
     '',
     `${sorted.length} of them. Install one with \`npx @youdede/toolkit add-pack <slug> --target <runtime> --scope project\`.`,
     '',
-    '| Slug | Version | What it composes | Artifacts | Evidence |',
-    '| --- | --- | --- | ---: | --- |'
+    '| Slug | Domain | Version | What it composes | Artifacts | Evidence |',
+    '| --- | --- | --- | --- | ---: | --- |'
   ];
   for (const pack of sorted) {
     const members = pack.artifacts ?? pack.members ?? [];
     const evidence = pack.evidence?.ledgerLinkRequired ? 'Versioned, ledger-linked' : 'Not declared';
-    lines.push(`| \`${cell(pack.slug)}\` | ${cell(pack.version)} | ${cell(pack.summary ?? pack.description)} | ${members.length} | ${evidence} |`);
+    lines.push(`| [\`${cell(pack.slug)}\`](#${pack.slug}) | ${cell(pack.domain)} | ${cell(pack.version)} | ${cell(pack.summary)} | ${members.length} | ${evidence} |`);
+  }
+  for (const pack of sorted) {
+    const slugOf = (id) => `\`${id.split('/').pop()}\``;
+    const ordered = new Set((pack.workflow ?? []).map(({ member }) => member));
+    lines.push('', `## ${pack.slug}`, '', `**${pack.name}** (${pack.domain}). ${pack.description}`, '');
+    if (pack.workflow?.length) lines.push(`In order${pack.entry ? `, starting from ${slugOf(pack.entry)}` : ''}:`, '', ...pack.workflow.map(({ member, phase, signal }, index) => `${index + 1}. ${phase}: ${slugOf(member)}${signal ? `, when ${signal}` : ''}`), '');
+    else if (pack.entry) lines.push(`Start from ${slugOf(pack.entry)}.`, '');
+    const always = pack.members.filter(({ artifactId }) => !ordered.has(artifactId)).map(({ artifactId }) => slugOf(artifactId));
+    if (always.length) lines.push(`Also installed, outside the order: ${always.join(', ')}.`, '');
+    lines.push(`Install: \`npx @youdede/toolkit add-pack ${pack.slug} --target <runtime> --scope project\``);
   }
   lines.push('', '---', '', 'Each pack maps every declared outcome to the member artifacts whose evidence can support it. Validate a produced report with `npx @youdede/toolkit verify-pack-evidence <slug> --report <file>`. The [evidence-report contract](../pack-evidence.md) documents the bounded format.', '', 'The machine-readable index is [catalog/packs.json](../../catalog/packs.json).', '');
   return lines.join('\n');

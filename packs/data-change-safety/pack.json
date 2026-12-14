@@ -6,6 +6,8 @@
   "name": "Data change safety",
   "version": "1.1.1",
   "summary": "Review schema and migration changes with deterministic safety checks and independent risk analysis.",
+  "description": "Reviews a migration plan for SQL hazards and an evidenced rollout, checks the schema change against its real readers and writers, and asks a specialist for an independent risk read. Guards require approval for destructive migration actions and stop unsafe shell commands.",
+  "domain": "data",
   "outcomes": [
     "compatible-data-change",
     "migration-safety"

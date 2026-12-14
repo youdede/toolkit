@@ -69,3 +69,5 @@ A page for one artifact can show its outgoing required and suggested links with 
 ```
 
 `sourceHash` is the SHA-256 of every English source reason (artifact and link). `npm run check:reason-translations` fails when a translation is missing, equals its English source, names an unknown artifact or link, or when `sourceHash` no longer matches the sources, so an edited English reason cannot ship with a stale translation.
+
+`catalog/narratives.it.json` and `catalog/narratives.nl.json` translate the longer texts. `narratives` holds, by artifact slug, `summary`, `description`, `purposes` (one per entrypoint), and `refuses`, under `sourceHash`. `packs` holds, by pack slug, `summary`, `description`, and `signals`: one translation for each workflow step that has a `signal`, in workflow order. `packSourceHash` covers the English pack texts on their own, so a pack edit leaves `sourceHash` unchanged. `npm run check:narrative-translations` fails on the same conditions as the reasons check, for artifacts and packs.

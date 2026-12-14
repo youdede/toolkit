@@ -1213,7 +1213,7 @@ export function validateRepository(root = ROOT) {
 export function validatePack(record, knownIds, artifacts, root = ROOT) {
   const { manifest, directory } = record;
   const errors = [];
-  const allowedPackKeys = ['$schema', 'schemaVersion', 'id', 'slug', 'name', 'version', 'summary', 'outcomes', 'evidence', 'members'];
+  const allowedPackKeys = ['$schema', 'schemaVersion', 'id', 'slug', 'name', 'version', 'summary', 'description', 'domain', 'outcomes', 'evidence', 'members'];
   const requiredPackKeys = [...allowedPackKeys];
   allowedPackKeys.push('entry', 'workflow');
   const packKeys = manifest && typeof manifest === 'object' && !Array.isArray(manifest) ? Object.keys(manifest) : [];
@@ -1230,6 +1230,8 @@ export function validatePack(record, knownIds, artifacts, root = ROOT) {
   if (path.basename(path.dirname(directory)) !== 'packs' || path.basename(directory) !== manifest.slug) errors.push(`directory must match packs/${manifest.slug}`);
   if (typeof manifest.name !== 'string' || manifest.name.length < 3 || manifest.name.length > 80) errors.push('name must contain 3-80 characters');
   if (typeof manifest.summary !== 'string' || manifest.summary.length < 20 || manifest.summary.length > 180) errors.push('summary must contain 20-180 characters');
+  if (typeof manifest.description !== 'string' || manifest.description.length < 40 || manifest.description.length > 600) errors.push('description must contain 40-600 characters');
+  if (typeof manifest.domain !== 'string' || !Object.hasOwn(loadTaxonomy(root).domains, manifest.domain)) errors.push(`unknown domain '${manifest.domain}'`);
   if (!Array.isArray(manifest.outcomes) || manifest.outcomes.length === 0 || new Set(manifest.outcomes).size !== manifest.outcomes.length) errors.push('outcomes must be a non-empty unique array');
   else for (const outcome of manifest.outcomes) if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(outcome)) errors.push(`outcomes contains invalid slug '${outcome}'`);
   const evidence = manifest.evidence;
