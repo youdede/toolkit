@@ -38,33 +38,48 @@ function policyMessage(child) {
   return message && message.length <= 64 * 1024 ? message : 'Blocked because the installed deterministic guard could not complete safely.';
 }
 
-export const YoudedeGuardPlugin = async ({ directory }) => ({
-  'tool.execute.before': async (input, output) => {
-    if (!['bash', 'shell'].includes(input?.tool)) return;
-    const ownPath = fileURLToPath(import.meta.url);
-    const corePath = ownPath.replace(/\.js$/, '.core.mjs');
-    const requestedCwd = output?.args?.workdir ?? output?.args?.working_directory;
-    const cwd = typeof requestedCwd === 'string' && requestedCwd.trim()
-      ? path.resolve(directory || process.cwd(), requestedCwd)
-      : (directory || process.cwd());
-    const envelope = {
-      hook_event_name: 'PreToolUse',
-      tool_name: TOOL_NAMES[input?.tool] || input?.tool,
-      tool_input: normalizeArguments(output?.args),
-      cwd
-    };
-    const serialized = `${JSON.stringify(envelope)}\n`;
-    if (Buffer.byteLength(serialized, 'utf8') > MAX_INPUT_BYTES) {
-      throw new Error('Blocked because the shell call exceeds the deterministic guard input limit.');
-    }
-    const child = spawnSync('node', [corePath], {
-      input: serialized,
-      encoding: 'utf8',
-      cwd: envelope.cwd,
-      env: { ...process.env, CLAUDE_PROJECT_DIR: envelope.cwd },
-      timeout: GUARD_TIMEOUT_MS,
-      maxBuffer: MAX_OUTPUT_BYTES
-    });
-    if (child.status !== 0) throw new Error(policyMessage(child));
+// Runs the bundled policy core on one shell call and throws to block it.
+function guard(tool, args, directory) {
+  if (!['bash', 'shell'].includes(tool)) return;
+  const ownPath = fileURLToPath(import.meta.url);
+  const corePath = ownPath.replace(/\.js$/, '.core.mjs');
+  const requestedCwd = args?.workdir ?? args?.working_directory;
+  const cwd = typeof requestedCwd === 'string' && requestedCwd.trim()
+    ? path.resolve(directory || process.cwd(), requestedCwd)
+    : (directory || process.cwd());
+  const envelope = {
+    hook_event_name: 'PreToolUse',
+    tool_name: TOOL_NAMES[tool] || tool,
+    tool_input: normalizeArguments(args),
+    cwd
+  };
+  const serialized = `${JSON.stringify(envelope)}\n`;
+  if (Buffer.byteLength(serialized, 'utf8') > MAX_INPUT_BYTES) {
+    throw new Error('Blocked because the shell call exceeds the deterministic guard input limit.');
   }
-});
+  const child = spawnSync('node', [corePath], {
+    input: serialized,
+    encoding: 'utf8',
+    cwd: envelope.cwd,
+    env: { ...process.env, CLAUDE_PROJECT_DIR: envelope.cwd },
+    timeout: GUARD_TIMEOUT_MS,
+    maxBuffer: MAX_OUTPUT_BYTES
+  });
+  if (child.status !== 0) throw new Error(policyMessage(child));
+}
+
+// One default export serves both plugin APIs, as the OpenCode V1 migration guide describes:
+// OpenCode 2 calls setup() and rejects the call when execute.before throws; OpenCode 1.18.29
+// and later call server() and block when tool.execute.before throws.
+export default {
+  // Installed as youdede-<slug>.js, so the file name is a unique plugin id.
+  id: path.basename(fileURLToPath(import.meta.url), '.js'),
+  async setup(ctx) {
+    await ctx.tool.hook('execute.before', (event) => guard(event.tool, event.input, ctx.location?.directory));
+  },
+  async server({ directory }) {
+    return {
+      'tool.execute.before': async (input, output) => guard(input?.tool, output?.args, directory)
+    };
+  }
+};

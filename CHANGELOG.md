@@ -8,6 +8,10 @@ All notable changes are recorded here. Versions follow Semantic Versioning; rele
 
 - Every pack has a description and a domain, which `pack-info` shows, and the catalog carries Italian and Dutch translations of its summary, description, and step conditions, like any artifact. The pack catalog page gives each pack its own section with the order of its steps.
 
+### Fixed
+
+- The 22 OpenCode guard hooks load and block dangerous shell calls on OpenCode 2, which ignored them before. They still work on OpenCode 1.18.29 or later; earlier OpenCode 1 releases no longer load them.
+
 ## 0.9.0 (2026-11-15)
 
 ### Added
